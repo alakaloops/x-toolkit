@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: `${profile.name} — X Creator Toolkit`, description: hero.description, type: "website" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

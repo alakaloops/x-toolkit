@@ -77,9 +77,9 @@ function LinkCard({ item, i }: { item: Link; i: number }) {
 
 function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <ExtLink href={profileUrl} className="group flex min-w-0 items-center gap-3">
+        <ExtLink href={profileUrl} className="group flex min-h-11 min-w-0 items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-white">
             {profile.name.charAt(0)}
           </span>
@@ -94,7 +94,7 @@ function Header() {
           <a href="#repos" className="hover:text-ink">GitHub</a>
           <a href="#workflows" className="hover:text-ink">Workflows</a>
         </nav>
-        <ExtLink href={followUrl} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-coral">
+        <ExtLink href={followUrl} className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition hover:bg-coral">
           Follow
         </ExtLink>
       </div>
@@ -186,7 +186,7 @@ function CopyButton({ text }: { text: string }) {
           window.prompt("Copy this prompt:", text);
         }
       }}
-      className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-ink active:scale-95"
+      className="min-h-11 rounded-full border border-line px-5 py-2 text-sm font-semibold transition hover:border-ink active:scale-95"
     >
       {done ? "Copied ✓" : "Copy prompt"}
     </button>
@@ -288,7 +288,7 @@ function GatePage({ onUnlock }: { onUnlock: () => void }) {
   const canUnlock = followedAt !== null && left === 0;
 
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-ink px-5 py-12 text-white">
+    <main className="relative grid min-h-[100dvh] place-items-center overflow-hidden bg-ink px-5 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))] text-white">
       <motion.div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-coral/40 blur-3xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="relative w-full max-w-xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">@{profile.handle} · {hero.eyebrow}</p>
@@ -301,10 +301,10 @@ function GatePage({ onUnlock }: { onUnlock: () => void }) {
               <input
                 value={link}
                 onChange={(e) => { setLink(e.target.value); setLinkOk(false); }}
-                inputMode="url"
+                inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off"
                 placeholder="https://x.com/username/status/…"
                 aria-label="Link of the X post"
-                className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-coral focus:outline-none"
+                className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-coral sm:text-sm focus:outline-none"
               />
               {linkError && <p className="mt-2 text-sm text-coral">{linkError}</p>}
               <button type="submit" disabled={!link.trim()} className={`${btn} mt-3 w-full bg-coral text-white enabled:hover:brightness-110 sm:w-auto`}>
@@ -356,9 +356,9 @@ function Library() {
 function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <ExtLink href={profileUrl} className="hover:text-coral">@{profile.handle} on X</ExtLink>
+        <ExtLink href={profileUrl} className="inline-flex min-h-11 items-center hover:text-coral">@{profile.handle} on X</ExtLink>
       </div>
     </footer>
   );
@@ -382,7 +382,7 @@ export default function Toolkit() {
     setUnlocked(true);
   };
 
-  if (unlocked === null) return <div className="min-h-screen bg-ink" />;
+  if (unlocked === null) return <div className="min-h-[100dvh] bg-ink" />;
   if (!unlocked) return <GatePage onUnlock={unlock} />;
 
   return (
