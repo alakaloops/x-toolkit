@@ -1,0 +1,1183 @@
+{
+  "title": "Quantitative Finance: From Zero to Quant",
+  "subtitle": "A complete, free, university-style course. 35 weeks, 14 modules, one capstone.",
+  "edition": "Edition 1 · January 2027",
+  "links_checked": "2026-12-30",
+  "overview": [
+    "This is a full course in quantitative finance, written the way a university designs a degree track: mathematics first, then markets and pricing, then data and models, then trading research, then the interview. It starts from zero. If you have never written code or seen a derivative, Module 0 is where you begin. If you already have a maths or engineering degree, the fast track (below) gets you to quant-specific material in about 16 weeks.",
+    "Nothing here is a paid course in disguise. Every lecture, book and problem set is free from the place that made it: MIT OpenCourseWare (18.S096, 15.401, 18.06, 18.05, 18.650, 6.041, 6.262), Harvard's Stat 110, Yale's Financial Markets with Robert Shiller, Georgia Tech's Machine Learning for Trading, QuantEcon, open-access research papers, and the puzzles and guides that trading firms such as Jane Street publish themselves. Where something is free only in part, the guide says so next to the link.",
+    "What this guide adds is the order, the pacing, the projects and the checks. Quant work is judged on whether your numbers are right and whether your research survives scrutiny, so every module ends with a project built from real or simulated data and a set of questions you should answer without notes, the way an interviewer would ask them."
+  ],
+  "outcomes": [
+    "Write clean, tested Python for numerical work and data analysis, and read and write basic modern C++.",
+    "Use linear algebra, multivariable calculus and optimization fluently, including eigen-decompositions and PCA.",
+    "Solve probability problems quickly and correctly, including conditioning, expectation and common distributions.",
+    "Run statistical inference and regression properly, and recognise when a result is noise.",
+    "Price bonds, forwards and options, and explain risk-neutral valuation and the Black–Scholes model.",
+    "Work with stochastic processes: random walks, Markov chains, Brownian motion and Itô's lemma.",
+    "Model and forecast financial time series, including volatility with GARCH-type models.",
+    "Build portfolios with mean–variance optimisation and factor models, and measure risk with VaR and expected shortfall.",
+    "Explain how order books, market making and execution work, and model them in code.",
+    "Research, backtest and evaluate a trading strategy honestly, including tests for overfitting.",
+    "Handle quant interview questions: mental arithmetic, probability puzzles, expected value and market-making games."
+  ],
+  "audience": [
+    {
+      "who": "Complete beginners",
+      "start": "Start at Module 0 and follow every week in order. Plan on 35 weeks at 10 to 12 hours a week."
+    },
+    {
+      "who": "STEM students or graduates",
+      "start": "Skim Modules 0 and 1, do Modules 2 and 3 properly, then continue. About 28 weeks."
+    },
+    {
+      "who": "Strong maths, new to finance",
+      "start": "Take the fast track: Modules 4 to 13 and the capstone, with Modules 2 and 3 as review. About 16 weeks."
+    }
+  ],
+  "prerequisites": [
+    "A laptop (any OS) and a stable internet connection. Free notebook tools are enough; no paid data or software is needed.",
+    "School-level algebra. Calculus, linear algebra and probability are taught from the start in Modules 1 to 3.",
+    "Market data: the course uses free sources such as the Kenneth French Data Library and simulated data. Many brokers and data sites offer free daily price data; check each site's terms before you use it."
+  ],
+  "how_to_use": [
+    {
+      "principle": "Weekly rhythm",
+      "detail": "Watch or read first (about 5 hours), then build (about 5 hours), then answer the self-check questions without notes (30 minutes)."
+    },
+    {
+      "principle": "Keep a research log",
+      "detail": "One public repository for the whole course. Every project gets a folder with a README that states the question, the data, the method, the result and what could be wrong with it."
+    },
+    {
+      "principle": "Do problems by hand",
+      "detail": "Quant interviews test speed and accuracy without a computer. Work every probability and pricing exercise on paper first, then check it in code."
+    },
+    {
+      "principle": "Never trust one backtest",
+      "detail": "From Module 8 onward, every result you report should come with an out-of-sample test and a note on how many things you tried before it."
+    },
+    {
+      "principle": "Pass standard",
+      "detail": "You have finished a module when the project meets every deliverable and you can answer every self-check question out loud in under two minutes."
+    }
+  ],
+  "assessment": [
+    {
+      "component": "Module projects",
+      "weight": "55%",
+      "how": "14 projects, graded against the deliverables listed in each module."
+    },
+    {
+      "component": "Self-check questions",
+      "weight": "10%",
+      "how": "Answered from memory at the end of each module, interview-style. Redo the module section for any you miss."
+    },
+    {
+      "component": "Capstone",
+      "weight": "35%",
+      "how": "A research report with code, an honest backtest or pricing library, and a 5-minute presentation."
+    }
+  ],
+  "parts": [
+    {
+      "roman": "I",
+      "name": "Mathematical Foundations",
+      "span": "Modules 0 to 3 · Weeks 0 to 10",
+      "blurb": "Programming, calculus, linear algebra, probability and statistics. Quant finance is applied mathematics, and every later module is written in this language. Skip it only if you can already solve probability puzzles and run a regression without looking anything up."
+    },
+    {
+      "roman": "II",
+      "name": "Markets and Pricing",
+      "span": "Modules 4 to 6 · Weeks 11 to 17",
+      "blurb": "How financial markets work, how to value cash flows, bonds and equities, and how to price derivatives with stochastic calculus. This is the core of what a quant does on a pricing desk."
+    },
+    {
+      "roman": "III",
+      "name": "Data, Models and Risk",
+      "span": "Modules 7 to 9 · Weeks 18 to 23",
+      "blurb": "Time series, volatility, portfolio construction, factor models, risk measurement and machine learning applied to financial data."
+    },
+    {
+      "roman": "IV",
+      "name": "Trading and Research",
+      "span": "Modules 10 to 12 · Weeks 24 to 28",
+      "blurb": "How trades actually happen: order books, market making and execution. Then the engineering and the research discipline: C++, backtesting and the statistics of not fooling yourself."
+    },
+    {
+      "roman": "V",
+      "name": "Interviews and Capstone",
+      "span": "Module 13 and capstone · Weeks 29 to 34",
+      "blurb": "Interview preparation, then a final project that brings everything together, graded like a final-year thesis."
+    }
+  ],
+  "modules": [
+    {
+      "number": 0,
+      "slug": "python-tools",
+      "part": "I",
+      "title": "Python and Tools for Quantitative Work",
+      "weeks": "Weeks 0 to 2",
+      "hours": "30 to 36 hours",
+      "why": "Every model in this course is built, tested and checked in code. You need fluent Python, NumPy and pandas, plus the shell and Git, before the mathematics starts, so that code never slows down the learning.",
+      "outcomes": [
+        "Write Python programs with functions, data structures, classes, error handling and tests.",
+        "Use NumPy, Matplotlib and pandas to load, clean, reshape and plot financial data.",
+        "Use the shell and Git for every project."
+      ],
+      "lectures": [
+        {
+          "title": "CS50's Introduction to Programming with Python (CS50P)",
+          "provider": "Harvard · David J. Malan",
+          "what": "Lectures 0 to 9 with every problem set: Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O, Regular Expressions, Object-Oriented Programming, Et Cetera",
+          "url": "https://cs50.harvard.edu/python/",
+          "cost": "Free"
+        },
+        {
+          "title": "Python Programming for Economics and Finance",
+          "provider": "QuantEcon · Thomas J. Sargent and John Stachurski",
+          "what": "NumPy, Matplotlib, SciPy, Pandas, Pandas for Panel Data, Writing Good Code, Debugging and Handling Errors",
+          "url": "https://python-programming.quantecon.org/intro.html",
+          "cost": "Free"
+        },
+        {
+          "title": "The Missing Semester of Your CS Education",
+          "provider": "MIT CSAIL",
+          "what": "Course overview and the shell, Shell tools and scripting, Version control (Git)",
+          "url": "https://missing.csail.mit.edu/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Pro Git (Scott Chacon and Ben Straub)",
+          "provider": "git-scm.com",
+          "what": "Chapters 1 to 3",
+          "url": "https://git-scm.com/book/en/v2",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Download the monthly Fama–French three-factor data from the Kenneth French Data Library. Load it with pandas, convert percentages to decimals, compute cumulative returns, and plot the market factor against the risk-free rate.",
+      "project": {
+        "title": "A returns toolkit",
+        "deliverables": [
+          "A Python package with functions for simple and log returns, cumulative returns, annualised mean and volatility, drawdown and rolling statistics.",
+          "At least 15 pytest tests, including edge cases such as missing values.",
+          "A notebook that applies the toolkit to the Fama–French factors and explains every chart in one sentence."
+        ]
+      },
+      "self_check": [
+        "What is the difference between a simple return and a log return, and when does it matter?",
+        "Why is annualised volatility the daily volatility times the square root of 252, and what assumption does that make?",
+        "What does a pandas groupby do? Give a finance example.",
+        "Why commit small, frequent changes in Git instead of one big commit?"
+      ]
+    },
+    {
+      "number": 1,
+      "slug": "calculus-linear-algebra",
+      "part": "I",
+      "title": "Calculus, Linear Algebra and Optimisation",
+      "weeks": "Weeks 3 to 5",
+      "hours": "33 to 40 hours",
+      "why": "Portfolios are vectors, covariances are matrices, risk models are eigen-decompositions and every fitted model is an optimisation. This module builds the tools you will use every single week afterwards.",
+      "outcomes": [
+        "Differentiate and integrate, including partial derivatives, gradients and Taylor expansions.",
+        "Work with matrices, eigenvalues, eigenvectors, positive-definite matrices and the SVD.",
+        "Set up and solve constrained optimisation problems with Lagrange multipliers."
+      ],
+      "lectures": [
+        {
+          "title": "Essence of Linear Algebra",
+          "provider": "3Blue1Brown · Grant Sanderson",
+          "what": "All chapters, first, for intuition",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "cost": "Free"
+        },
+        {
+          "title": "Essence of Calculus",
+          "provider": "3Blue1Brown · Grant Sanderson",
+          "what": "All chapters",
+          "url": "https://www.3blue1brown.com/topics/calculus",
+          "cost": "Free"
+        },
+        {
+          "title": "18.06SC Linear Algebra (Fall 2011)",
+          "provider": "MIT OpenCourseWare · Gilbert Strang",
+          "what": "Unit I (Ax = b and the four subspaces), Unit II (least squares, determinants, eigenvalues), and from Unit III the lectures on positive definite matrices and the singular value decomposition",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+          "cost": "Free"
+        },
+        {
+          "title": "18.02SC Multivariable Calculus (Fall 2010)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Partial derivatives, gradients, Lagrange multipliers, and double integrals",
+          "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+          "cost": "Free"
+        },
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare · Kempthorne, Lee, Strela, Xia",
+          "what": "Lecture 1: Introduction, Financial Terms and Concepts. Lecture 2: Linear Algebra. Lecture 4: Matrix Primer.",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "18.01SC Single Variable Calculus (Fall 2010)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Use as reference if derivatives, integrals or series are new to you",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+          "cost": "Free"
+        },
+        {
+          "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+          "provider": "Free PDF from the authors",
+          "what": "Chapters 2 (Linear Algebra), 4 (Matrix Decompositions), 5 (Vector Calculus) and 7 (Continuous Optimization)",
+          "url": "https://mml-book.github.io/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Download daily or monthly returns for 20 assets (or use the French industry portfolios). Compute the covariance matrix, its eigenvalues and eigenvectors with NumPy, and check that it is positive semi-definite.",
+      "project": {
+        "title": "PCA of a market",
+        "deliverables": [
+          "Implement principal component analysis from the covariance matrix and from the SVD, and show they agree.",
+          "Plot the share of variance explained by each component and interpret the first three in plain language.",
+          "Solve the minimum-variance portfolio with a Lagrange multiplier by hand, then confirm it numerically."
+        ]
+      },
+      "self_check": [
+        "Why must a covariance matrix be positive semi-definite?",
+        "What does the first principal component of a set of stock returns usually represent?",
+        "State the first-order conditions for minimising wᵀΣw subject to wᵀ1 = 1.",
+        "Write the second-order Taylor expansion of f(x) around x₀ and say where it is used in finance."
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "probability",
+      "part": "I",
+      "title": "Probability",
+      "weeks": "Weeks 6 to 8",
+      "hours": "33 to 40 hours",
+      "why": "Probability is the single most tested subject in quant interviews and the base of every pricing and risk model. Aim for speed and accuracy, not just understanding.",
+      "outcomes": [
+        "Solve counting, conditional probability and Bayes problems quickly.",
+        "Work with discrete and continuous random variables, expectation, variance, covariance and moment generating functions.",
+        "Use the law of large numbers, the central limit theorem, conditional expectation and Markov chains."
+      ],
+      "lectures": [
+        {
+          "title": "Statistics 110: Probability",
+          "provider": "Harvard · Joe Blitzstein",
+          "what": "All lectures, with the strategic practice problems and their solutions",
+          "url": "https://stat110.hsites.harvard.edu/",
+          "cost": "Free"
+        },
+        {
+          "title": "6.041SC Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "provider": "MIT OpenCourseWare · John Tsitsiklis",
+          "what": "Second explanation for any topic that doesn't click in Stat 110; use the recitation and tutorial problems for extra practice",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "cost": "Free"
+        },
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 3: Probability Theory",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Introduction to Probability, 2nd edition (Blitzstein and Hwang)",
+          "provider": "Free online version from the authors",
+          "what": "The Stat 110 textbook. Do the starred exercises in every chapter you study.",
+          "url": "https://stat110.hsites.harvard.edu/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Write Monte Carlo simulations for five classic problems (birthday problem, Monty Hall, gambler's ruin, coupon collector, a random walk hitting a barrier) and check each against the exact answer you derived on paper.",
+      "project": {
+        "title": "A probability problem set, solved two ways",
+        "deliverables": [
+          "30 problems from Stat 110 strategic practice and 6.041SC, each solved on paper with a clear derivation.",
+          "A simulation for every problem that confirms the answer to within sampling error, with the error estimate shown.",
+          "A one-page summary of the five techniques you used most (symmetry, indicators, conditioning, first-step analysis, complements)."
+        ]
+      },
+      "self_check": [
+        "You roll a fair die until you see a 6. What is the expected number of rolls, and why?",
+        "Explain linearity of expectation and use it to find the expected number of fixed points in a random permutation.",
+        "What does the central limit theorem say, and when does it fail?",
+        "A test is 99% accurate for a disease with 1% prevalence. If you test positive, what is the chance you have it?"
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "statistics",
+      "part": "I",
+      "title": "Statistics, Inference and Regression",
+      "weeks": "Weeks 9 to 10",
+      "hours": "22 to 26 hours",
+      "why": "Most strategies that look profitable are noise. Statistics is how you tell the difference: estimation, confidence intervals, hypothesis tests, regression and the traps of testing many ideas at once.",
+      "outcomes": [
+        "Estimate parameters with maximum likelihood and the method of moments, and quantify uncertainty.",
+        "Run and interpret hypothesis tests, p-values and confidence intervals, including the bootstrap.",
+        "Fit and diagnose linear regressions, and explain the multiple-testing problem."
+      ],
+      "lectures": [
+        {
+          "title": "18.05 Introduction to Probability and Statistics (Spring 2022)",
+          "provider": "MIT OpenCourseWare · Jeremy Orloff and Jonathan Bloom",
+          "what": "The statistics half: maximum likelihood, Bayesian updating, null hypothesis significance testing, confidence intervals, the bootstrap, linear regression",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+          "cost": "Free"
+        },
+        {
+          "title": "18.650 Statistics for Applications (Fall 2016)",
+          "provider": "MIT OpenCourseWare · Philippe Rigollet",
+          "what": "The lecture videos on parametric inference, maximum likelihood, hypothesis testing, linear regression and Bayesian statistics",
+          "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+          "cost": "Free"
+        },
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 6: Regression Analysis",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "An Introduction to Statistical Learning, with Applications in Python",
+          "provider": "James, Witten, Hastie, Tibshirani, Taylor · free PDF from the authors",
+          "what": "Chapter 3 (Linear Regression) and Chapter 5 (Resampling Methods)",
+          "url": "https://www.statlearning.com/",
+          "cost": "Free"
+        },
+        {
+          "title": "Evaluating Trading Strategies (Harvey and Liu)",
+          "provider": "Campbell R. Harvey, Duke University · free PDF on the author's site",
+          "what": "Why a high Sharpe ratio after many trials may mean nothing",
+          "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P116_Evaluating_trading_strategies.pdf",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Simulate 1,000 random 'strategies' with zero true return. Count how many look significant at the 5% level, then apply a Bonferroni correction and see what survives.",
+      "project": {
+        "title": "Is this alpha real?",
+        "deliverables": [
+          "Regress a portfolio's excess returns on the Fama–French factors and report alphas, betas, t-statistics and residual diagnostics.",
+          "Bootstrap a confidence interval for the Sharpe ratio.",
+          "A short memo, written for a portfolio manager, on whether the alpha is believable and why."
+        ]
+      },
+      "self_check": [
+        "What exactly does a p-value of 0.03 mean, and what does it not mean?",
+        "Why does testing 100 strategies at the 5% level almost guarantee a false discovery?",
+        "What are the assumptions of ordinary least squares, and which ones do financial returns usually break?",
+        "When would you use the bootstrap instead of a formula for a standard error?"
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "finance-foundations",
+      "part": "II",
+      "title": "Financial Markets and Valuation",
+      "weeks": "Weeks 11 to 12",
+      "hours": "22 to 26 hours",
+      "why": "You can't model what you don't understand. Before stochastic calculus, learn what markets are for, how cash flows are valued, and how bonds, stocks, futures and options fit together.",
+      "outcomes": [
+        "Value cash flows, annuities, bonds and equities with present value relations.",
+        "Explain the roles of banks, exchanges, dealers, insurers and asset managers.",
+        "Describe forwards, futures and options and the no-arbitrage idea behind their prices."
+      ],
+      "lectures": [
+        {
+          "title": "15.401 Finance Theory I (Fall 2008)",
+          "provider": "MIT OpenCourseWare · Andrew Lo",
+          "what": "Sessions 1 to 6: Introduction and Course Overview, Present Value Relations, Fixed-Income Securities, Equities, Forward and Futures Contracts, Options",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+          "cost": "Free"
+        },
+        {
+          "title": "ECON 252 Financial Markets (2011)",
+          "provider": "Open Yale Courses · Robert Shiller",
+          "what": "The lectures on risk and financial crises, technology and invention in finance, debt markets, the stock market, banking, and investment banking",
+          "url": "https://oyc.yale.edu/economics/econ-252-11/lecture-1",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Kenneth R. French Data Library",
+          "provider": "Tuck School of Business, Dartmouth",
+          "what": "Free factor and portfolio return data used throughout the course",
+          "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Build a bond calculator: price, yield to maturity, Macaulay and modified duration, and convexity. Check it against the worked examples in the 15.401 slides.",
+      "project": {
+        "title": "A valuation workbook in Python",
+        "deliverables": [
+          "Functions for present value, annuities, perpetuities, bond pricing, duration and convexity, with tests.",
+          "A dividend discount model valuation of one real company, with the assumptions stated.",
+          "A plot showing how a bond's price changes with yield, compared against the duration and convexity approximation."
+        ]
+      },
+      "self_check": [
+        "Why do bond prices fall when interest rates rise? Give the intuition and the formula.",
+        "What is the difference between a forward and a futures contract?",
+        "What does no arbitrage mean, and why is it the starting point for pricing?",
+        "What does duration measure, and when is it a poor approximation?"
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "stochastic-calculus",
+      "part": "II",
+      "title": "Stochastic Processes and Stochastic Calculus",
+      "weeks": "Weeks 13 to 15",
+      "hours": "33 to 40 hours",
+      "why": "Prices move randomly through time. Random walks, Markov chains, martingales and Brownian motion are the models, and Itô's lemma is the tool that lets you do calculus with them. This is the hardest module and the most important for derivatives work.",
+      "outcomes": [
+        "Analyse random walks, Markov chains and martingales.",
+        "Define Brownian motion and explain its key properties.",
+        "Apply Itô's lemma and solve simple stochastic differential equations, including geometric Brownian motion."
+      ],
+      "lectures": [
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 5: Stochastic Processes I. Lecture 17: Stochastic Processes II. Lecture 18: Itō Calculus. Lecture 21: Stochastic Differential Equations.",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        },
+        {
+          "title": "6.262 Discrete Stochastic Processes (Spring 2011)",
+          "provider": "MIT OpenCourseWare · Robert Gallager",
+          "what": "Lectures 1 to 3 (probability review, the Bernoulli process, law of large numbers), the lectures on finite-state Markov chains, and Lecture 20: Markov Processes and Random Walks",
+          "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "18.642 Topics in Mathematics with Applications in Finance (Fall 2024)",
+          "provider": "MIT OpenCourseWare · Kempthorne, Strela, Xia",
+          "what": "The newer version of 18.S096, with updated lecture notes and problem sets",
+          "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Simulate Brownian motion and geometric Brownian motion paths. Check numerically that the quadratic variation of Brownian motion over [0, T] approaches T as the step size shrinks.",
+      "project": {
+        "title": "Itô's lemma, verified",
+        "deliverables": [
+          "Derive d(log S) for geometric Brownian motion with Itô's lemma, by hand.",
+          "Simulate GBM with Euler–Maruyama and with the exact solution, and compare the distribution of log prices at T.",
+          "Show by simulation that a discounted GBM price is a martingale under the right drift, and explain why that matters for pricing."
+        ]
+      },
+      "self_check": [
+        "What makes Brownian motion different from a smooth function? Answer using quadratic variation.",
+        "State Itô's lemma and explain where the extra term comes from.",
+        "What is a martingale? Give one example and one non-example.",
+        "A symmetric random walk starts at 0. What is the probability it hits +a before −b?"
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "derivatives",
+      "part": "II",
+      "title": "Derivatives Pricing",
+      "weeks": "Weeks 16 to 17",
+      "hours": "22 to 26 hours",
+      "why": "Pricing derivatives is the classic quant job. You will price options three ways (trees, the Black–Scholes formula and Monte Carlo), compute the Greeks, and see why the market's implied volatility is not constant.",
+      "outcomes": [
+        "Price European and American options on binomial trees.",
+        "Derive and apply the Black–Scholes formula, and explain risk-neutral valuation.",
+        "Compute Greeks, implied volatility and Monte Carlo prices with error bars."
+      ],
+      "lectures": [
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 19: Black-Scholes Formula and Risk-neutral Valuation. Lecture 20: Option Price and Probability Duality. Lecture 24: HJM Model for Interest Rates and Credit (optional).",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        },
+        {
+          "title": "15.401 Finance Theory I (Fall 2008)",
+          "provider": "MIT OpenCourseWare · Andrew Lo",
+          "what": "Review the sessions on Forward and Futures Contracts and on Options",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+          "cost": "Free"
+        },
+        {
+          "title": "ECON 252 Financial Markets (2011)",
+          "provider": "Open Yale Courses · Robert Shiller",
+          "what": "The lectures on forwards and futures markets and on options markets",
+          "url": "https://oyc.yale.edu/economics/econ-252-11/lecture-1",
+          "cost": "Free"
+        }
+      ],
+      "readings": [],
+      "lab": "Price a European call with a binomial tree and watch it converge to Black–Scholes as the number of steps grows. Then price an American put on the same tree.",
+      "project": {
+        "title": "An option pricing library",
+        "deliverables": [
+          "Binomial tree (European and American), Black–Scholes closed form, and Monte Carlo with antithetic variates.",
+          "Delta, gamma, vega and theta, by formula and by finite differences, with tests that they agree.",
+          "An implied volatility solver (Newton or bisection), and a delta-hedging simulation that shows hedging error falling as you rebalance more often."
+        ]
+      },
+      "self_check": [
+        "Explain put–call parity and prove it with a no-arbitrage argument.",
+        "Why does the drift of the stock not appear in the Black–Scholes price?",
+        "What is delta, and what does it mean to be delta-neutral?",
+        "Why is implied volatility different across strikes in real markets?"
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "time-series",
+      "part": "III",
+      "title": "Time Series and Econometrics",
+      "weeks": "Weeks 18 to 19",
+      "hours": "22 to 26 hours",
+      "why": "Financial data arrives in time order, with trends, regimes and volatility that clusters. Time series methods are how you model it without fooling yourself with spurious correlations.",
+      "outcomes": [
+        "Test for stationarity and fit AR, MA and ARIMA models.",
+        "Model volatility with ARCH and GARCH, and use state-space models and the Kalman filter.",
+        "Explain cointegration and why it underpins pairs trading."
+      ],
+      "lectures": [
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 8: Time Series Analysis I. Lecture 9: Volatility Modeling. Lecture 11: Time Series Analysis II. Lecture 12: Time Series Analysis III.",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        },
+        {
+          "title": "Intermediate Quantitative Economics with Python",
+          "provider": "QuantEcon · Thomas J. Sargent and John Stachurski",
+          "what": "The lectures on AR(1) processes and A First Look at the Kalman Filter",
+          "url": "https://python.quantecon.org/intro.html",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Forecasting: Principles and Practice, the Pythonic Way",
+          "provider": "Hyndman, Athanasopoulos, Garza, Challu, Mergenthaler, Olivares · free online",
+          "what": "Chapters 2 to 5 and 9 (ARIMA models)",
+          "url": "https://otexts.com/fpppy/",
+          "cost": "Free"
+        },
+        {
+          "title": "arch: ARCH models in Python",
+          "provider": "Kevin Sheppard · open-source library and documentation",
+          "what": "The univariate volatility modelling examples",
+          "url": "https://github.com/bashtage/arch",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Fit an AR model to monthly returns and a GARCH(1,1) to daily returns. Plot the fitted conditional volatility and compare one-step-ahead volatility forecasts with realised volatility.",
+      "project": {
+        "title": "A volatility forecasting study",
+        "deliverables": [
+          "Compare historical, EWMA and GARCH(1,1) volatility forecasts on at least 10 years of daily data.",
+          "Evaluate forecasts out of sample with a proper loss function, not in-sample fit.",
+          "A second part: test two related price series for cointegration and explain whether a pairs trade would make sense."
+        ]
+      },
+      "self_check": [
+        "What does stationarity mean, and why do we model returns instead of prices?",
+        "What feature of financial returns does GARCH capture that a constant-volatility model misses?",
+        "Why can two random walks look highly correlated by chance?",
+        "What is cointegration, in one sentence?"
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "portfolio-risk",
+      "part": "III",
+      "title": "Portfolio Theory, Factor Models and Risk",
+      "weeks": "Weeks 20 to 21",
+      "hours": "22 to 26 hours",
+      "why": "Every fund manages a portfolio and every desk reports risk. This module covers how portfolios are built, how returns are explained by factors, and how losses are measured before they happen.",
+      "outcomes": [
+        "Build mean–variance efficient portfolios and explain the CAPM and APT.",
+        "Estimate and use factor models for returns and risk.",
+        "Compute value at risk and expected shortfall, and understand their limits."
+      ],
+      "lectures": [
+        {
+          "title": "15.401 Finance Theory I (Fall 2008)",
+          "provider": "MIT OpenCourseWare · Andrew Lo",
+          "what": "Sessions 7 to 9 and 11: Risk and Return, Portfolio Theory, The CAPM and APT, Efficient Markets",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+          "cost": "Free"
+        },
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 7: Value at Risk (VAR) Models. Lecture 14: Portfolio Theory. Lecture 15: Factor Modeling. Lecture 16: Portfolio Management.",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        },
+        {
+          "title": "ECON 252 Financial Markets (2011)",
+          "provider": "Open Yale Courses · Robert Shiller",
+          "what": "The lectures on portfolio diversification and the CAPM, efficient markets, and behavioural finance",
+          "url": "https://oyc.yale.edu/economics/econ-252-11/lecture-1",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Kenneth R. French Data Library",
+          "provider": "Tuck School of Business, Dartmouth",
+          "what": "Fama–French 3- and 5-factor data and industry portfolios",
+          "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Using the 10 or 30 French industry portfolios, compute and plot the efficient frontier with and without short-selling constraints.",
+      "project": {
+        "title": "A risk report for a portfolio",
+        "deliverables": [
+          "Construct minimum-variance, maximum-Sharpe and equal-weight portfolios and backtest them out of sample.",
+          "Decompose each portfolio's risk into factor and idiosyncratic parts using a factor model.",
+          "Compute historical, parametric and Monte Carlo VaR and expected shortfall, and backtest the VaR by counting exceptions."
+        ]
+      },
+      "self_check": [
+        "Why does diversification reduce risk, and what kind of risk can't it remove?",
+        "Why do mean–variance optimised portfolios often perform badly out of sample?",
+        "What does a beta of 1.3 tell you?",
+        "What is the difference between VaR and expected shortfall, and why do regulators prefer the latter?"
+      ]
+    },
+    {
+      "number": 9,
+      "slug": "ml-finance",
+      "part": "III",
+      "title": "Machine Learning for Finance",
+      "weeks": "Weeks 22 to 23",
+      "hours": "22 to 26 hours",
+      "why": "Machine learning is now standard in quant research, but financial data is noisy, small and changes over time. You will learn the methods and, more importantly, the ways they break on market data.",
+      "outcomes": [
+        "Apply regularised regression, tree ensembles and cross-validation to financial prediction problems.",
+        "Engineer features from prices without look-ahead bias.",
+        "Use time-aware validation and judge whether a model adds value after costs."
+      ],
+      "lectures": [
+        {
+          "title": "Machine Learning for Trading",
+          "provider": "Georgia Tech · Tucker Balch (free videos on Udacity)",
+          "what": "All three parts: Manipulating Financial Data in Python, Computational Investing, Machine Learning Algorithms for Trading",
+          "url": "https://lucylabs.gatech.edu/ml4t",
+          "cost": "Free"
+        },
+        {
+          "title": "CS229 Machine Learning (Autumn 2018)",
+          "provider": "Stanford · Andrew Ng",
+          "what": "Lectures 1 to 10: linear and logistic regression, generalized linear models, generative models, SVMs and kernels, bias and variance, decision trees and ensembles",
+          "url": "https://cs229.stanford.edu/syllabus-autumn2018.html",
+          "cost": "Free"
+        },
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 10: Regularized Pricing and Risk Models",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "An Introduction to Statistical Learning, with Applications in Python",
+          "provider": "Free PDF from the authors",
+          "what": "Chapter 6 (Linear Model Selection and Regularization) and Chapter 8 (Tree-Based Methods)",
+          "url": "https://www.statlearning.com/",
+          "cost": "Free"
+        },
+        {
+          "title": "A Backtesting Protocol in the Era of Machine Learning (Arnott, Harvey, Markowitz)",
+          "provider": "Free PDF on Campbell Harvey's Duke site",
+          "what": "A checklist for research that uses machine learning on market data",
+          "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Build lagged return, momentum and volatility features for a set of assets. Train a ridge regression and a gradient-boosted tree to predict next-month returns using walk-forward validation, never random splits.",
+      "project": {
+        "title": "A cross-sectional return model",
+        "deliverables": [
+          "Features built strictly from data available at each date, with a test that proves there is no look-ahead.",
+          "Walk-forward evaluation of at least two models against a simple baseline, reporting information coefficient and hit rate.",
+          "A long–short portfolio formed from the predictions, with returns before and after a stated transaction cost."
+        ]
+      },
+      "self_check": [
+        "Why is random k-fold cross-validation wrong for time series?",
+        "Give two examples of look-ahead bias in feature engineering.",
+        "Why does a model with high in-sample R² on returns usually mean trouble?",
+        "What does regularisation do, in one sentence?"
+      ]
+    },
+    {
+      "number": 10,
+      "slug": "microstructure",
+      "part": "IV",
+      "title": "Market Microstructure and Execution",
+      "weeks": "Week 24",
+      "hours": "12 to 15 hours",
+      "why": "Prices are set by orders meeting in a book. Knowing how order books, spreads, market makers and execution costs work is essential for trading firms and is a common interview topic.",
+      "outcomes": [
+        "Explain limit and market orders, the order book, the bid–ask spread and price impact.",
+        "Describe how market makers manage inventory risk.",
+        "Explain why large orders are split over time and what optimal execution trades off."
+      ],
+      "lectures": [
+        {
+          "title": "ECON 252 Financial Markets (2011)",
+          "provider": "Open Yale Courses · Robert Shiller",
+          "what": "The lecture on exchanges, brokers, dealers and clearinghouses",
+          "url": "https://oyc.yale.edu/economics/econ-252-11/lecture-1",
+          "cost": "Free"
+        },
+        {
+          "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+          "provider": "MIT OpenCourseWare",
+          "what": "Lecture 22: Calculus of Variations and its Application in FX Execution",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Limit Order Books (Gould, Porter, Williams, McDonald, Fenn, Howison)",
+          "provider": "arXiv",
+          "what": "A survey of how order books work and how they are modelled",
+          "url": "https://arxiv.org/abs/1012.0349",
+          "cost": "Free"
+        },
+        {
+          "title": "How markets slowly digest changes in supply and demand (Bouchaud, Farmer, Lillo)",
+          "provider": "arXiv",
+          "what": "Price impact and order flow",
+          "url": "https://arxiv.org/abs/0809.0822",
+          "cost": "Free"
+        },
+        {
+          "title": "Dealing with the Inventory Risk: A solution to the market making problem (Guéant, Lehalle, Fernandez-Tapia)",
+          "provider": "arXiv",
+          "what": "A classic market-making model with inventory control",
+          "url": "https://arxiv.org/abs/1105.3115",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Simulate a simple limit order book with random order arrivals. Measure the spread, the depth and the price impact of market orders of different sizes.",
+      "project": {
+        "title": "A market-making simulator",
+        "deliverables": [
+          "An order book simulator in Python with limit orders, market orders and cancellations.",
+          "A market maker that quotes around a reference price and skews quotes based on its inventory.",
+          "Results comparing profit and inventory risk for a naive quoter and an inventory-aware quoter."
+        ]
+      },
+      "self_check": [
+        "What is the bid–ask spread, and who earns it?",
+        "Why does a large market order move the price?",
+        "How should a market maker adjust quotes when it holds too much inventory?",
+        "What is the trade-off in optimal execution between trading fast and trading slow?"
+      ]
+    },
+    {
+      "number": 11,
+      "slug": "cpp",
+      "part": "IV",
+      "title": "C++ for Quants",
+      "weeks": "Weeks 25 to 26",
+      "hours": "22 to 26 hours",
+      "why": "Pricing libraries and trading systems are often written in C++ because speed and control over memory matter. You don't need to be an expert, but you should be able to read and write clean modern C++.",
+      "outcomes": [
+        "Write C++ programs with functions, classes, references, the standard library and RAII.",
+        "Use std::vector, std::map and other containers, and understand their costs.",
+        "Compile, test and profile code, and compare its speed with Python."
+      ],
+      "lectures": [
+        {
+          "title": "Learn C++",
+          "provider": "learncpp.com",
+          "what": "Chapters 0 to 13 for the basics (types, functions, control flow, compound types, classes), then the chapters on std::vector, dynamic allocation and move semantics",
+          "url": "https://www.learncpp.com/",
+          "cost": "Free"
+        },
+        {
+          "title": "6.S096 Effective Programming in C and C++ (IAP 2014)",
+          "provider": "MIT OpenCourseWare",
+          "what": "The C++ lectures and assignments, as a second explanation and extra practice",
+          "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [],
+      "lab": "Port your Monte Carlo option pricer from Module 6 to C++. Time both versions for 10 million paths and explain the difference.",
+      "project": {
+        "title": "A matching engine and pricer in C++",
+        "deliverables": [
+          "A limit order book matching engine with price–time priority, add, cancel and match operations, and unit tests.",
+          "A benchmark showing operations per second and the effect of your choice of data structure.",
+          "The Monte Carlo pricer from the lab, with a README comparing its speed and accuracy with the Python version."
+        ]
+      },
+      "self_check": [
+        "What is the difference between passing by value and by reference?",
+        "What is RAII and why does it prevent memory leaks?",
+        "Which container would you use for the price levels of an order book, and why?",
+        "Why is C++ often faster than Python for a Monte Carlo loop?"
+      ]
+    },
+    {
+      "number": 12,
+      "slug": "backtesting",
+      "part": "IV",
+      "title": "Backtesting and Strategy Research",
+      "weeks": "Weeks 27 to 28",
+      "hours": "22 to 26 hours",
+      "why": "A backtest is an experiment, and most published backtests are overfitted. This module teaches the research process that firms actually use: a hypothesis first, clean data, realistic costs, out-of-sample tests and a correction for how many ideas you tried.",
+      "outcomes": [
+        "Build an event-driven or vectorised backtester with transaction costs and slippage.",
+        "Avoid survivorship, look-ahead and data-snooping biases.",
+        "Estimate the probability that a backtest is overfitted and report results honestly."
+      ],
+      "lectures": [
+        {
+          "title": "Machine Learning for Trading",
+          "provider": "Georgia Tech · Tucker Balch (free videos on Udacity)",
+          "what": "Computational Investing part, and the market simulator and strategy evaluation projects described on the course site",
+          "url": "https://lucylabs.gatech.edu/ml4t",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Backtesting (Harvey and Liu)",
+          "provider": "Free PDF on Campbell Harvey's Duke site",
+          "what": "How to haircut a Sharpe ratio for multiple testing",
+          "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+          "cost": "Free"
+        },
+        {
+          "title": "The Probability of Backtest Overfitting (Bailey, Borwein, López de Prado, Zhu)",
+          "provider": "eScholarship, University of California open-access repository",
+          "what": "A method to estimate how likely a chosen strategy is overfitted",
+          "url": "https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf",
+          "cost": "Free"
+        },
+        {
+          "title": "A Backtesting Protocol in the Era of Machine Learning (Arnott, Harvey, Markowitz)",
+          "provider": "Free PDF on Campbell Harvey's Duke site",
+          "what": "Re-read as a checklist before every research report",
+          "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Implement a momentum strategy on the French industry portfolios. Run it with 50 different lookback and holding-period combinations, then report what happens to the best one out of sample.",
+      "project": {
+        "title": "A research report on one strategy",
+        "deliverables": [
+          "A written hypothesis and an economic reason it might work, before any backtest is run.",
+          "A backtester with transaction costs, a train period, a validation period and an untouched test period.",
+          "Results with Sharpe ratio, drawdown, turnover and a multiple-testing haircut, plus an honest section on why it might fail."
+        ]
+      },
+      "self_check": [
+        "What is survivorship bias? Give a concrete example.",
+        "Why should you write down the hypothesis before running the backtest?",
+        "How do transaction costs change a high-turnover strategy?",
+        "What does a deflated or haircut Sharpe ratio correct for?"
+      ]
+    },
+    {
+      "number": 13,
+      "slug": "interview-prep",
+      "part": "V",
+      "title": "Quant Interview Preparation",
+      "weeks": "Weeks 29 to 30",
+      "hours": "20 to 24 hours",
+      "why": "Quant interviews test the same things this course teaches, but under time pressure and out loud: mental arithmetic, probability, expected value, betting and market-making games, and explaining your reasoning clearly.",
+      "outcomes": [
+        "Do mental arithmetic quickly and accurately.",
+        "Solve probability and expected-value puzzles out loud, explaining each step.",
+        "Make markets and size bets in games, and talk through trade-offs calmly."
+      ],
+      "lectures": [
+        {
+          "title": "Probability and Markets guide",
+          "provider": "Jane Street",
+          "what": "The firm's own guide to the probability, expected value and market-making ideas it asks about",
+          "url": "https://www.janestreet.com/probability-markets/",
+          "cost": "Free"
+        },
+        {
+          "title": "Jane Street Puzzles",
+          "provider": "Jane Street",
+          "what": "Monthly puzzles with an archive of past puzzles and solutions",
+          "url": "https://www.janestreet.com/puzzles/",
+          "cost": "Free"
+        },
+        {
+          "title": "Figgie",
+          "provider": "Jane Street",
+          "what": "A card game the firm created to teach trading; read the rules and play",
+          "url": "https://www.janestreet.com/figgie/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Statistics 110 strategic practice problems",
+          "provider": "Harvard · Joe Blitzstein",
+          "what": "Redo them under a timer as interview practice",
+          "url": "https://stat110.hsites.harvard.edu/",
+          "cost": "Free"
+        },
+        {
+          "title": "6.041SC problem sets and tutorials",
+          "provider": "MIT OpenCourseWare",
+          "what": "More timed practice in probability",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Every day for two weeks: 10 minutes of timed mental arithmetic (two- and three-digit multiplication, division, decimals, percentages), five probability puzzles out loud, and one market-making round with a friend.",
+      "project": {
+        "title": "Your interview playbook",
+        "deliverables": [
+          "A log of 60 solved problems with the time taken, grouped by technique.",
+          "Three recorded mock interviews (with a friend or alone) where you explain a puzzle, a pricing question and one of your course projects.",
+          "A one-page summary of your capstone in plain language, ready to talk through in two minutes."
+        ]
+      },
+      "self_check": [
+        "Without a calculator: what is 37 × 43, and how did you do it?",
+        "You flip a fair coin until you get two heads in a row. What is the expected number of flips?",
+        "I'll pay you the number on a fair die roll. You can roll once more if you don't like the first. What is the game worth?",
+        "Make me a two-sided market on the sum of two dice. How would you change it if I buy from you twice?"
+      ]
+    }
+  ],
+  "capstone": {
+    "weeks": "Weeks 31 to 34",
+    "hours": "45 to 55 hours",
+    "intro": "The capstone is the equivalent of a final-year thesis. You pick one question, do the research properly, and present it as you would to a research committee at a trading firm or fund. Scope it so a first full result exists by the end of week 32, and spend the last two weeks on robustness checks and writing.",
+    "options": [
+      [
+        "Factor strategy research",
+        "Propose a factor or anomaly with an economic reason, test it with the full Module 12 protocol, and report a deflated Sharpe ratio."
+      ],
+      [
+        "Options and volatility library",
+        "A C++ pricing library with a Python interface: trees, Black–Scholes, Monte Carlo, Greeks and an implied volatility surface fitted to option quotes."
+      ],
+      [
+        "Market-making study",
+        "Extend the Module 10 simulator with a Guéant–Lehalle–Fernandez-Tapia style quoting rule, and study profit and risk under different volatility and order-flow settings."
+      ],
+      [
+        "Statistical arbitrage",
+        "A pairs or basket trading strategy based on cointegration, with formation and trading periods, costs, and out-of-sample results."
+      ],
+      [
+        "Portfolio risk system",
+        "A tool that takes holdings and produces factor exposures, VaR, expected shortfall, stress tests and a daily report, tested on historical crises."
+      ]
+    ],
+    "timeline": [
+      [
+        "31",
+        "Research proposal: question, hypothesis, data, method and how you will judge success. Repository set up."
+      ],
+      [
+        "32",
+        "First complete result: data pipeline, model or library, and initial numbers."
+      ],
+      [
+        "33",
+        "Robustness: out-of-sample tests, parameter sensitivity, costs, multiple-testing corrections, unit tests."
+      ],
+      [
+        "34",
+        "Final report, presentation slides, 5-minute recorded presentation, publish."
+      ]
+    ],
+    "deliverables": [
+      "A research proposal (1 to 2 pages) written before the main results.",
+      "Clean, tested code in your course repository with a README that lets a stranger reproduce every number.",
+      "A research report (8 to 15 pages): question, data, method, results, robustness checks, limitations and conclusion.",
+      "A section on what could make the result wrong: biases, assumptions, data problems and how many variations you tried.",
+      "A 5-minute recorded presentation with slides, aimed at a research committee.",
+      "A one-page retrospective: what you'd do differently and what you'd research next."
+    ],
+    "rubric": [
+      [
+        "Question and hypothesis",
+        "15%",
+        "A clear, testable question with an economic or mathematical reason behind it."
+      ],
+      [
+        "Mathematical correctness",
+        "20%",
+        "Models, derivations and formulas are right and clearly explained."
+      ],
+      [
+        "Engineering quality",
+        "15%",
+        "Reproducible, tested code; no look-ahead; sensible structure."
+      ],
+      [
+        "Research rigour",
+        "25%",
+        "Out-of-sample tests, realistic costs, robustness checks and multiple-testing awareness."
+      ],
+      [
+        "Honesty about limits",
+        "10%",
+        "Weaknesses and failure cases are stated plainly, not hidden."
+      ],
+      [
+        "Communication",
+        "15%",
+        "Report and presentation a portfolio manager could follow and act on."
+      ]
+    ]
+  },
+  "fast_track": [
+    {
+      "when": "Week 1",
+      "what": "Module 2 and 3 review: Stat 110 strategic practice, 18.05 statistics classes, Harvey and Liu"
+    },
+    {
+      "when": "Week 2",
+      "what": "Module 4: 15.401 sessions 1 to 6"
+    },
+    {
+      "when": "Weeks 3 to 4",
+      "what": "Module 5: 18.S096 lectures 5, 17, 18 and 21"
+    },
+    {
+      "when": "Week 5",
+      "what": "Module 6: derivatives pricing library"
+    },
+    {
+      "when": "Week 6",
+      "what": "Module 7: time series and volatility"
+    },
+    {
+      "when": "Week 7",
+      "what": "Module 8: portfolios, factors and risk"
+    },
+    {
+      "when": "Week 8",
+      "what": "Module 9: machine learning for finance"
+    },
+    {
+      "when": "Week 9",
+      "what": "Module 10: microstructure and the market-making simulator"
+    },
+    {
+      "when": "Week 10",
+      "what": "Module 11: C++ matching engine (reduced scope)"
+    },
+    {
+      "when": "Week 11",
+      "what": "Module 12: backtesting protocol and research report"
+    },
+    {
+      "when": "Week 12",
+      "what": "Module 13: interview preparation"
+    },
+    {
+      "when": "Weeks 13 to 16",
+      "what": "Capstone"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Alpha",
+      "meaning": "Return that a strategy earns beyond what its exposure to known risk factors explains."
+    },
+    {
+      "term": "Arbitrage",
+      "meaning": "A trade that makes a riskless profit with no net investment. Pricing models assume it can't persist."
+    },
+    {
+      "term": "Backtest",
+      "meaning": "A simulation of how a strategy would have performed on past data."
+    },
+    {
+      "term": "Beta",
+      "meaning": "Sensitivity of an asset's return to the market's return."
+    },
+    {
+      "term": "Black–Scholes",
+      "meaning": "A model and formula for pricing European options, assuming the stock follows geometric Brownian motion."
+    },
+    {
+      "term": "Brownian motion",
+      "meaning": "A continuous random process with independent, normally distributed increments; the basic model of random price movement."
+    },
+    {
+      "term": "Cointegration",
+      "meaning": "When two non-stationary series move together so that some combination of them is stationary."
+    },
+    {
+      "term": "Delta",
+      "meaning": "How much an option's price changes for a small change in the underlying price."
+    },
+    {
+      "term": "Expected shortfall",
+      "meaning": "The average loss in the worst cases beyond the VaR threshold."
+    },
+    {
+      "term": "GARCH",
+      "meaning": "A time series model in which volatility depends on past shocks and past volatility, capturing volatility clustering."
+    },
+    {
+      "term": "Itô's lemma",
+      "meaning": "The chain rule for functions of stochastic processes, with an extra second-order term."
+    },
+    {
+      "term": "Martingale",
+      "meaning": "A process whose expected future value, given everything known now, equals its current value."
+    },
+    {
+      "term": "Order book",
+      "meaning": "The list of buy and sell limit orders waiting at each price on an exchange."
+    },
+    {
+      "term": "Risk-neutral valuation",
+      "meaning": "Pricing a derivative as its expected payoff under a probability measure in which all assets earn the risk-free rate, discounted at that rate."
+    },
+    {
+      "term": "Sharpe ratio",
+      "meaning": "Average excess return divided by its standard deviation."
+    },
+    {
+      "term": "Value at risk (VaR)",
+      "meaning": "A loss level that is exceeded only with a given small probability over a given period."
+    }
+  ]
+}

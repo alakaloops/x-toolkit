@@ -5,8 +5,8 @@
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
-  name: "Your Name", // ← your display name
-  handle: "yourhandle", // ← your X username, without the @
+  name: "AlakaDass", // ← your display name
+  handle: "AlakaDass", // ← your X username, without the @
   tagline: "Creator · Builder", // ← one short line under your name
   bio: "A hand-picked toolkit of AI tools, open-source projects and prompts I actually use.",
 };
@@ -149,36 +149,12 @@ export const workflows: Workflow[] = [
   },
 ];
 
-// Extra links that only appear once the gate is unlocked.
-export const library: { category: string; items: Link[] }[] = [
-  {
-    category: "Learn",
-    items: [
-      { title: "Claude documentation", description: "Guides and API reference for Claude.", href: "https://docs.anthropic.com" },
-      { title: "OpenAI documentation", description: "Guides and API reference for GPT models.", href: "https://platform.openai.com/docs" },
-      { title: "Gemini API docs", description: "Build with Google's Gemini models.", href: "https://ai.google.dev/gemini-api/docs" },
-    ],
-  },
-  {
-    category: "Build",
-    items: [
-      { title: "Vercel", description: "Deploy this site and others in minutes.", href: "https://vercel.com" },
-      { title: "Tailwind CSS", description: "The utility-first CSS framework used here.", href: "https://tailwindcss.com" },
-      { title: "Framer Motion", description: "The animation library used here.", href: "https://motion.dev" },
-    ],
-  },
-  {
-    category: "Create on X",
-    items: [
-      { title: "X Help Center", description: "Official documentation for the platform.", href: "https://help.x.com" },
-      { title: "X Developer Platform", description: "APIs for building on X.", href: "https://developer.x.com" },
-      { title: "Fabric patterns", description: "Browse ready-made AI prompt patterns.", href: "https://github.com/danielmiessler/fabric/tree/main/data/patterns" },
-    ],
-  },
-];
-
+// The unlocked library is the full course in content/course.json.
 export const gate = {
-  title: "Unlock the full library",
+  title: "Unlock the free quant course",
   description:
-    "Follow on X, then confirm below to open the complete resource library. It's free.",
+    "Three quick steps: copy the link of my X post, follow me, then unlock the full 35-week course.",
+  // ← Paste the exact X post you want people to copy, e.g. https://x.com/AlakaDass/status/123456789
+  // Leave it empty to fall back to your profile link.
+  postUrl: "",
 };

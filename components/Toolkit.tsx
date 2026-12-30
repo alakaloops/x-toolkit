@@ -2,7 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { profile, hero, featured, aiTools, repos, workflows, library, gate, type Link } from "@/content/site";
+import { profile, hero, featured, aiTools, repos, workflows, gate, type Link } from "@/content/site";
+import course from "@/content/course.json";
+import Course from "@/components/Course";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const profileUrl = `https://x.com/${profile.handle}`;
@@ -217,18 +219,19 @@ function Workflows() {
 }
 
 function Stats() {
-  const libraryCount = library.reduce((n, g) => n + g.items.length, 0);
+  const urls = new Set<string>();
+  course.modules.forEach((m) => [...m.lectures, ...m.readings].forEach((r) => urls.add(r.url)));
   const stats = [
     { n: featured.length, l: "Featured resources" },
     { n: aiTools.length, l: "AI tools" },
     { n: repos.length, l: "GitHub repos" },
     { n: workflows.length, l: "Prompt workflows" },
-    { n: libraryCount, l: "Bonus library links" },
+    { n: course.modules.length, l: "Course modules" },
+    { n: urls.size, l: "Unique course links" },
   ];
-  const total = featured.length + aiTools.length + repos.length + libraryCount;
   return (
     <Section eyebrow="05 — By the numbers" title="What's inside the toolkit.">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {stats.map((s, i) => (
           <Reveal key={s.l} delay={i * 0.05}>
             <div className="h-full rounded-3xl border border-line p-5 sm:p-6">
@@ -238,13 +241,39 @@ function Stats() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-5 text-sm text-muted">{total} links in total. These figures are counted from this page's own content, nothing more.</p>
+      <p className="mt-5 text-sm text-muted">These figures are counted from this page's own content, nothing more.</p>
     </Section>
   );
 }
 
+function StepRow({ n, done, active, title, children }: { n: number; done: boolean; active: boolean; title: string; children: ReactNode }) {
+  return (
+    <li className={`rounded-2xl border p-5 transition ${done ? "border-coral/60 bg-white/10" : active ? "border-white/40" : "border-white/10 opacity-50"}`}>
+      <div className="flex items-center gap-3">
+        <span className={`grid h-7 w-7 place-items-center rounded-full text-sm font-bold ${done ? "bg-coral text-white" : "border border-white/40"}`}>{done ? "✓" : n}</span>
+        <span className="font-bold">{title}</span>
+      </div>
+      <div className="mt-4">{children}</div>
+    </li>
+  );
+}
+
 function Gate({ unlocked, onUnlock }: { unlocked: boolean; onUnlock: () => void }) {
-  const [opened, setOpened] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [followed, setFollowed] = useState(false);
+  const postUrl = gate.postUrl || profileUrl;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(postUrl);
+    } catch {
+      window.prompt("Copy this link:", postUrl);
+    }
+    setCopied(true);
+  };
+
+  const btn = "rounded-full px-6 py-3 text-center text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
+
   return (
     <section id="unlock" className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
       <Reveal>
@@ -252,27 +281,45 @@ function Gate({ unlocked, onUnlock }: { unlocked: boolean; onUnlock: () => void 
           <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-coral/40 blur-3xl" />
           <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-coral">06 — Access</p>
           <h2 className="relative mt-3 max-w-2xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-6xl">
-            {unlocked ? "Library unlocked." : gate.title}
+            {unlocked ? "Course unlocked." : gate.title}
           </h2>
           <p className="relative mt-5 max-w-xl text-lg text-white/70">
-            {unlocked ? "Thanks for following. Scroll down — the full library is open." : gate.description}
+            {unlocked ? "Thanks for following. The full course is open below." : gate.description}
           </p>
           {!unlocked && (
-            <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
-              <ExtLink href={followUrl} onClick={() => setOpened(true)} className="rounded-full bg-coral px-7 py-4 text-center font-semibold text-white transition hover:brightness-110">
-                1. Follow @{profile.handle} on X
-              </ExtLink>
-              <button
-                type="button"
-                disabled={!opened}
-                onClick={onUnlock}
-                className="rounded-full border border-white/30 px-7 py-4 font-semibold transition enabled:hover:bg-white enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                2. I've followed — unlock
-              </button>
-            </div>
+            <>
+              <ol className="relative mt-8 grid max-w-2xl gap-3">
+                <StepRow n={1} done={copied} active={!copied} title="Copy the link of my X post">
+                  <div className="break-all rounded-xl bg-white/10 px-4 py-3 text-sm text-white/80">{postUrl}</div>
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <button type="button" onClick={copy} className={`${btn} bg-coral text-white hover:brightness-110`}>{copied ? "Copied ✓" : "Copy link"}</button>
+                    <ExtLink href={postUrl} className={`${btn} border border-white/30 hover:bg-white hover:text-ink`}>Open post on X</ExtLink>
+                  </div>
+                </StepRow>
+                <StepRow n={2} done={followed} active={copied && !followed} title={`Follow @${profile.handle}`}>
+                  <button
+                    type="button"
+                    disabled={!copied}
+                    onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowed(true); }}
+                    className={`${btn} w-full bg-coral text-white enabled:hover:brightness-110 sm:w-auto`}
+                  >
+                    {followed ? "Follow page opened ✓" : "Follow on X"}
+                  </button>
+                </StepRow>
+                <StepRow n={3} done={false} active={copied && followed} title="Unlock the course">
+                  <button
+                    type="button"
+                    disabled={!(copied && followed)}
+                    onClick={onUnlock}
+                    className={`${btn} w-full border border-white/30 enabled:hover:bg-white enabled:hover:text-ink sm:w-auto`}
+                  >
+                    I've followed. Unlock now
+                  </button>
+                </StepRow>
+              </ol>
+              <p className="relative mt-5 max-w-xl text-xs text-white/50">This is an honour-system gate: a static page can't ask X whether you followed, so each step unlocks after the previous action.</p>
+            </>
           )}
-          {!unlocked && <p className="relative mt-5 max-w-xl text-xs text-white/50">This is an honour-system gate: X can't be asked from a static page whether you followed, so the button unlocks after you open the follow link.</p>}
         </div>
       </Reveal>
     </section>
@@ -283,27 +330,12 @@ function Library({ unlocked }: { unlocked: boolean }) {
   return (
     <section id="library" className="mx-auto w-full max-w-6xl px-5 pb-24 pt-4 sm:px-8">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">07 — Library</p>
-      <h2 className="mt-3 text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">The full resource library.</h2>
+      <h2 className="mt-3 text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">The full course.</h2>
       <div className="relative mt-10">
         <AnimatePresence mode="wait">
           {unlocked ? (
-            <motion.div key="open" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="space-y-10">
-              {library.map((g) => (
-                <div key={g.category}>
-                  <h3 className="mb-4 font-serif text-3xl italic">{g.category}</h3>
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {g.items.map((it) => (
-                      <ExtLink key={it.href} href={it.href} className="group flex items-start justify-between gap-3 rounded-2xl border border-line p-5 transition hover:border-coral hover:bg-coral-soft">
-                        <span>
-                          <span className="block font-bold">{it.title}</span>
-                          <span className="mt-1 block text-sm text-muted">{it.description}</span>
-                        </span>
-                        <Arrow />
-                      </ExtLink>
-                    ))}
-                  </div>
-                </div>
-              ))}
+            <motion.div key="open" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
+              <Course />
             </motion.div>
           ) : (
             <motion.div key="locked" exit={{ opacity: 0 }} className="relative">
