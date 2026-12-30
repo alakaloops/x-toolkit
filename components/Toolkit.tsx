@@ -246,6 +246,9 @@ function Stats() {
   );
 }
 
+const POST_URL_RE = /^https?:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+/i;
+const FOLLOW_WAIT = 10; // seconds before the "I've followed" button can be pressed
+
 function StepRow({ n, done, active, title, children }: { n: number; done: boolean; active: boolean; title: string; children: ReactNode }) {
   return (
     <li className={`rounded-2xl border p-5 transition ${done ? "border-coral/60 bg-white/10" : active ? "border-white/40" : "border-white/10 opacity-50"}`}>
@@ -258,98 +261,95 @@ function StepRow({ n, done, active, title, children }: { n: number; done: boolea
   );
 }
 
-function Gate({ unlocked, onUnlock }: { unlocked: boolean; onUnlock: () => void }) {
-  const [copied, setCopied] = useState(false);
-  const [followed, setFollowed] = useState(false);
-  const postUrl = gate.postUrl || profileUrl;
+function GatePage({ onUnlock }: { onUnlock: () => void }) {
+  const [link, setLink] = useState("");
+  const [linkOk, setLinkOk] = useState(false);
+  const [linkError, setLinkError] = useState("");
+  const [followedAt, setFollowedAt] = useState<number | null>(null);
+  const [left, setLeft] = useState(FOLLOW_WAIT);
+  const [tried, setTried] = useState(false);
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(postUrl);
-    } catch {
-      window.prompt("Copy this link:", postUrl);
+  useEffect(() => {
+    if (followedAt === null) return;
+    const id = setInterval(() => setLeft(Math.max(0, FOLLOW_WAIT - Math.floor((Date.now() - followedAt) / 1000))), 500);
+    return () => clearInterval(id);
+  }, [followedAt]);
+
+  const submitLink = () => {
+    if (POST_URL_RE.test(link.trim())) {
+      setLinkOk(true);
+      setLinkError("");
+    } else {
+      setLinkError("That doesn't look like an X post link. It should look like https://x.com/username/status/123456789");
     }
-    setCopied(true);
   };
 
   const btn = "rounded-full px-6 py-3 text-center text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
+  const canUnlock = followedAt !== null && left === 0;
 
   return (
-    <section id="unlock" className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal>
-        <div className="relative overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-14">
-          <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-coral/40 blur-3xl" />
-          <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-coral">06 — Access</p>
-          <h2 className="relative mt-3 max-w-2xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-6xl">
-            {unlocked ? "Course unlocked." : gate.title}
-          </h2>
-          <p className="relative mt-5 max-w-xl text-lg text-white/70">
-            {unlocked ? "Thanks for following. The full course is open below." : gate.description}
-          </p>
-          {!unlocked && (
-            <>
-              <ol className="relative mt-8 grid max-w-2xl gap-3">
-                <StepRow n={1} done={copied} active={!copied} title="Copy the link of my X post">
-                  <div className="break-all rounded-xl bg-white/10 px-4 py-3 text-sm text-white/80">{postUrl}</div>
-                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                    <button type="button" onClick={copy} className={`${btn} bg-coral text-white hover:brightness-110`}>{copied ? "Copied ✓" : "Copy link"}</button>
-                    <ExtLink href={postUrl} className={`${btn} border border-white/30 hover:bg-white hover:text-ink`}>Open post on X</ExtLink>
-                  </div>
-                </StepRow>
-                <StepRow n={2} done={followed} active={copied && !followed} title={`Follow @${profile.handle}`}>
-                  <button
-                    type="button"
-                    disabled={!copied}
-                    onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowed(true); }}
-                    className={`${btn} w-full bg-coral text-white enabled:hover:brightness-110 sm:w-auto`}
-                  >
-                    {followed ? "Follow page opened ✓" : "Follow on X"}
-                  </button>
-                </StepRow>
-                <StepRow n={3} done={false} active={copied && followed} title="Unlock the course">
-                  <button
-                    type="button"
-                    disabled={!(copied && followed)}
-                    onClick={onUnlock}
-                    className={`${btn} w-full border border-white/30 enabled:hover:bg-white enabled:hover:text-ink sm:w-auto`}
-                  >
-                    I've followed. Unlock now
-                  </button>
-                </StepRow>
-              </ol>
-              <p className="relative mt-5 max-w-xl text-xs text-white/50">This is an honour-system gate: a static page can't ask X whether you followed, so each step unlocks after the previous action.</p>
-            </>
-          )}
-        </div>
-      </Reveal>
-    </section>
+    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-ink px-5 py-12 text-white">
+      <motion.div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-coral/40 blur-3xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="relative w-full max-w-xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">@{profile.handle} · {hero.eyebrow}</p>
+        <h1 className="mt-3 text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl">{gate.title}</h1>
+        <p className="mt-5 text-lg text-white/70">{gate.description}</p>
+
+        <ol className="mt-8 grid gap-3">
+          <StepRow n={1} done={linkOk} active={!linkOk} title="Paste the link of the X post">
+            <form onSubmit={(e) => { e.preventDefault(); submitLink(); }}>
+              <input
+                value={link}
+                onChange={(e) => { setLink(e.target.value); setLinkOk(false); }}
+                inputMode="url"
+                placeholder="https://x.com/username/status/…"
+                aria-label="Link of the X post"
+                className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-coral focus:outline-none"
+              />
+              {linkError && <p className="mt-2 text-sm text-coral">{linkError}</p>}
+              <button type="submit" disabled={!link.trim()} className={`${btn} mt-3 w-full bg-coral text-white enabled:hover:brightness-110 sm:w-auto`}>
+                {linkOk ? "Link accepted ✓" : "Continue"}
+              </button>
+            </form>
+          </StepRow>
+
+          <StepRow n={2} done={followedAt !== null} active={linkOk && followedAt === null} title={`Follow @${profile.handle} on X`}>
+            <button
+              type="button"
+              disabled={!linkOk}
+              onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowedAt(Date.now()); setLeft(FOLLOW_WAIT); }}
+              className={`${btn} w-full bg-coral text-white enabled:hover:brightness-110 sm:w-auto`}
+            >
+              {followedAt !== null ? "Open the follow page again" : "Open X and follow"}
+            </button>
+          </StepRow>
+
+          <StepRow n={3} done={false} active={followedAt !== null} title="Unlock the course">
+            <button
+              type="button"
+              disabled={followedAt === null}
+              onClick={() => (canUnlock ? onUnlock() : setTried(true))}
+              className={`${btn} w-full border border-white/30 enabled:hover:bg-white enabled:hover:text-ink sm:w-auto`}
+            >
+              {followedAt !== null && left > 0 ? `I've followed (${left}s)` : "I've followed. Unlock now"}
+            </button>
+            {tried && !canUnlock && <p className="mt-3 text-sm text-coral">Please follow @{profile.handle} on X first, then come back and press unlock.</p>}
+          </StepRow>
+        </ol>
+
+        <p className="mt-6 text-xs text-white/50">
+          Note: X doesn't let a website check who follows an account without a login, so this step runs on trust. Following is how you support the creator.
+        </p>
+      </motion.div>
+    </main>
   );
 }
 
-function Library({ unlocked }: { unlocked: boolean }) {
+function Library() {
   return (
-    <section id="library" className="mx-auto w-full max-w-6xl px-5 pb-24 pt-4 sm:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">07 — Library</p>
-      <h2 className="mt-3 text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">The full course.</h2>
-      <div className="relative mt-10">
-        <AnimatePresence mode="wait">
-          {unlocked ? (
-            <motion.div key="open" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
-              <Course />
-            </motion.div>
-          ) : (
-            <motion.div key="locked" exit={{ opacity: 0 }} className="relative">
-              <div aria-hidden className="pointer-events-none grid select-none gap-3 opacity-60 blur-sm sm:grid-cols-2 lg:grid-cols-3">
-                {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-24 rounded-2xl border border-line bg-neutral-50" />)}
-              </div>
-              <div className="absolute inset-0 grid place-items-center">
-                <a href="#unlock" className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-coral">🔒 Unlock to view</a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </section>
+    <Section id="library" eyebrow="06 — Course" title="The full quant course.">
+      <Course />
+    </Section>
   );
 }
 
@@ -367,17 +367,23 @@ function Footer() {
 /* ───────── page ───────── */
 
 export default function Toolkit() {
-  const [unlocked, setUnlocked] = useState(false);
+  // null = still checking localStorage (avoids flashing the gate for returning visitors)
+  const [unlocked, setUnlocked] = useState<boolean | null>(null);
 
   useEffect(() => {
-    try { if (localStorage.getItem(STORAGE_KEY) === "1") setUnlocked(true); } catch {}
+    let saved = false;
+    try { saved = localStorage.getItem(STORAGE_KEY) === "1"; } catch {}
+    setUnlocked(saved);
   }, []);
 
   const unlock = () => {
-    setUnlocked(true);
     try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
-    setTimeout(() => document.getElementById("library")?.scrollIntoView({ behavior: "smooth" }), 250);
+    window.scrollTo({ top: 0 });
+    setUnlocked(true);
   };
+
+  if (unlocked === null) return <div className="min-h-screen bg-ink" />;
+  if (!unlocked) return <GatePage onUnlock={unlock} />;
 
   return (
     <>
@@ -389,8 +395,7 @@ export default function Toolkit() {
         <Repos />
         <Workflows />
         <Stats />
-        <Gate unlocked={unlocked} onUnlock={unlock} />
-        <Library unlocked={unlocked} />
+        <Library />
       </main>
       <Footer />
     </>

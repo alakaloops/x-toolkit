@@ -18,7 +18,7 @@ export const hero = {
   description:
     "A curated library of AI tools, GitHub repos and copy-paste workflows for writing, researching and shipping content on X.",
   primaryCta: { label: "Explore the toolkit", href: "#resources" },
-  secondaryCta: { label: "Unlock the library", href: "#unlock" },
+  secondaryCta: { label: "Jump to the course", href: "#library" },
 };
 
 export type Link = { title: string; description: string; href: string; tag?: string };
@@ -149,12 +149,10 @@ export const workflows: Workflow[] = [
   },
 ];
 
-// The unlocked library is the full course in content/course.json.
+// First page shown to visitors. After the 3 steps they see the full website and the course
+// in content/course.json.
 export const gate = {
   title: "Unlock the free quant course",
   description:
-    "Three quick steps: copy the link of my X post, follow me, then unlock the full 35-week course.",
-  // ← Paste the exact X post you want people to copy, e.g. https://x.com/AlakaDass/status/123456789
-  // Leave it empty to fall back to your profile link.
-  postUrl: "",
+    "Paste the link of my X post, follow me on X, then unlock the full 35-week quantitative finance course and the toolkit.",
 };
