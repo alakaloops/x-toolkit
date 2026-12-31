@@ -1,0 +1,1213 @@
+{
+  "title": "AI Agents: From Zero to Production",
+  "subtitle": "A complete, free, university-style course. 30 weeks, 13 modules, one capstone.",
+  "edition": "Edition 1 · January 2027",
+  "links_checked": "2026-12-30",
+  "overview": [
+    "This is a full course on building AI agents, written the way a university designs a degree track: foundations first, then theory, then practice, then production. It starts from zero. If you have never written a line of code, Module 1 is where you begin. If you already know Python and machine learning, the fast track (below) gets you to agents in about 14 weeks.",
+    "Nothing here is a paid course in disguise. Every lecture, book and lab is free from the place that made it: Harvard's CS50, MIT OpenCourseWare, Stanford's public lecture videos, Berkeley's LLM Agents course, Andrej Karpathy's own series, Hugging Face, Google, Anthropic and OpenAI documentation. Where a provider charges for extras such as certificates or graded labs, the guide says so next to the link.",
+    "What this guide adds is the order, the pacing, the projects and the checks. Lectures alone don't make you able to build things. Each module ends with a project you have to ship and a set of questions you should be able to answer without notes. That is the part most self-taught roadmaps leave out."
+  ],
+  "outcomes": [
+    "Write clean, tested Python and use the command line, Git and virtual environments without friction.",
+    "Explain and apply the linear algebra, calculus and probability behind modern machine learning.",
+    "Train, evaluate and debug classical ML models and neural networks, including backpropagation by hand.",
+    "Explain how a transformer works end to end, and build a small GPT and its tokenizer from scratch.",
+    "Write reliable prompts and measure them, instead of guessing which version is better.",
+    "Give a language model tools, structured outputs and access to data through the Model Context Protocol.",
+    "Build retrieval-augmented systems and measure retrieval quality with real metrics.",
+    "Design single-agent and multi-agent systems, with and without frameworks, and explain the trade-offs.",
+    "Evaluate agents with test suites and benchmarks, and defend them against prompt injection and misuse.",
+    "Deploy an agent as a real service with logging, cost tracking, limits and a rollback plan."
+  ],
+  "audience": [
+    {
+      "who": "Complete beginners",
+      "start": "Start at Module 0 and follow every week in order. Plan on 30 weeks at 10 to 12 hours a week."
+    },
+    {
+      "who": "Programmers new to ML",
+      "start": "Skim Module 1, do Modules 2 to 4 properly, then continue. About 24 weeks."
+    },
+    {
+      "who": "ML engineers new to agents",
+      "start": "Take the fast track: Modules 5 to 12 and the capstone. About 14 weeks."
+    }
+  ],
+  "prerequisites": [
+    "A laptop (any OS) and a stable internet connection. A GPU is not required; free notebook tiers are enough.",
+    "School-level algebra. Everything beyond that is taught in Module 2.",
+    "For Modules 6 to 12: an API key from at least one model provider. Most offer a small free tier or trial credit; budget a few dollars a month for the agent modules. Open models run locally are a free alternative."
+  ],
+  "how_to_use": [
+    {
+      "principle": "Weekly rhythm",
+      "detail": "Watch or read first (about 5 hours), then build (about 5 hours), then answer the self-check questions without notes (30 minutes)."
+    },
+    {
+      "principle": "Keep a learning log",
+      "detail": "One public repository for the whole course. Every project goes in its own folder with a README that says what you built, what broke and what you'd change."
+    },
+    {
+      "principle": "Don't skip the projects",
+      "detail": "The lectures are the input. The projects are the course. If time is short, cut optional readings, never the build."
+    },
+    {
+      "principle": "When you get stuck",
+      "detail": "Re-derive it on paper, write a smaller test case, then ask in the course forum of the resource you're using (CS50, fast.ai and Hugging Face all run free forums or Discords)."
+    },
+    {
+      "principle": "Pass standard",
+      "detail": "You have finished a module when the project meets every deliverable and you can answer every self-check question out loud in under two minutes."
+    }
+  ],
+  "assessment": [
+    {
+      "component": "Module projects",
+      "weight": "55%",
+      "how": "12 projects, graded against the deliverables listed in each module."
+    },
+    {
+      "component": "Self-check questions",
+      "weight": "10%",
+      "how": "Answered from memory at the end of each module. Redo the module section for any you miss."
+    },
+    {
+      "component": "Capstone",
+      "weight": "35%",
+      "how": "A deployed agent, an evaluation report and a 5-minute demo video."
+    }
+  ],
+  "parts": [
+    {
+      "roman": "I",
+      "name": "Foundations",
+      "span": "Modules 0 to 4 · Weeks 0 to 12",
+      "blurb": "Programming, mathematics, machine learning and deep learning. This is the base every later module stands on. Skip it only if you can already build and debug a neural network from scratch."
+    },
+    {
+      "roman": "II",
+      "name": "Language Models",
+      "span": "Modules 5 and 6 · Weeks 13 to 16",
+      "blurb": "How large language models work inside, and how to get reliable behaviour from a single model call before you put that model in a loop."
+    },
+    {
+      "roman": "III",
+      "name": "Building Agents",
+      "span": "Modules 7 to 10 · Weeks 17 to 23",
+      "blurb": "Tools, the agent loop, retrieval and memory, agent design patterns, frameworks and multi-agent systems. You build every core piece by hand before you use a framework."
+    },
+    {
+      "roman": "IV",
+      "name": "Production",
+      "span": "Modules 11 and 12 · Weeks 24 to 26",
+      "blurb": "Evaluation, observability, security and deployment. The difference between a demo that worked once and a product someone can depend on."
+    },
+    {
+      "roman": "V",
+      "name": "Capstone",
+      "span": "Weeks 27 to 30",
+      "blurb": "Four weeks to design, build, evaluate and ship one agent that solves a real problem, graded like a final-year project."
+    }
+  ],
+  "modules": [
+    {
+      "number": 0,
+      "slug": "setup",
+      "part": "I",
+      "title": "Orientation and Developer Setup",
+      "weeks": "Week 0",
+      "hours": "8 to 10 hours",
+      "why": "Most beginners lose weeks to tooling, not to ideas. Fix the shell, the editor and Git before anything else so the rest of the course is only about learning.",
+      "outcomes": [
+        "Navigate and script in a Unix shell.",
+        "Use Git for every project: commits, branches, pull requests.",
+        "Create and manage Python virtual environments."
+      ],
+      "lectures": [
+        {
+          "title": "The Missing Semester of Your CS Education",
+          "provider": "MIT CSAIL",
+          "what": "Lectures: Course overview + the shell, Shell tools and scripting, Editors (Vim), Version control (Git)",
+          "url": "https://missing.csail.mit.edu/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Pro Git (Scott Chacon and Ben Straub)",
+          "provider": "git-scm.com",
+          "what": "Chapters 1 to 3: Getting Started, Git Basics, Git Branching",
+          "url": "https://git-scm.com/book/en/v2",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Install Python 3, VS Code (or any editor), and Git. Create a GitHub account and a repository called ai-agents-course. Write a shell script that creates a new project folder with a README, a .gitignore and a virtual environment in one command.",
+      "project": {
+        "title": "Your course repository",
+        "deliverables": [
+          "Public repository with a top-level README explaining the course plan and your weekly schedule.",
+          "The setup script from the lab, committed with at least 3 meaningful commits.",
+          "A branch, a pull request to yourself, and a merge."
+        ]
+      },
+      "self_check": [
+        "What is the difference between git add, git commit and git push?",
+        "Why use a virtual environment instead of installing packages globally?",
+        "What does a pipe (|) do in the shell? Give an example you have used."
+      ]
+    },
+    {
+      "number": 1,
+      "slug": "python",
+      "part": "I",
+      "title": "Programming in Python",
+      "weeks": "Weeks 1 to 3",
+      "hours": "30 to 36 hours",
+      "why": "Every tool in this course is driven from Python. You need to be fluent, not just able to follow along: functions, data structures, files, errors, tests and classes.",
+      "outcomes": [
+        "Write programs with functions, loops, conditionals and data structures.",
+        "Handle errors, read and write files, and use libraries.",
+        "Write unit tests and simple classes."
+      ],
+      "lectures": [
+        {
+          "title": "CS50's Introduction to Programming with Python (CS50P)",
+          "provider": "Harvard · David J. Malan",
+          "what": "Lectures 0 to 9 with every problem set: Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O, Regular Expressions, Object-Oriented Programming, Et Cetera",
+          "url": "https://cs50.harvard.edu/python/",
+          "cost": "Free"
+        },
+        {
+          "title": "6.100L Introduction to CS and Programming Using Python (Fall 2022)",
+          "provider": "MIT OpenCourseWare · Ana Bell",
+          "what": "Optional, for more depth: lectures on recursion, algorithmic complexity and testing, with the problem sets",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [],
+      "lab": "Do every CS50P problem set and submit them through CS50's free checker. Then rewrite two of them with unit tests using pytest.",
+      "project": {
+        "title": "A command-line study tracker",
+        "deliverables": [
+          "A CLI app that logs study sessions to a CSV file and prints weekly totals per module.",
+          "Uses functions, a class, exception handling and argparse.",
+          "At least 10 pytest tests, all passing. README with usage examples."
+        ]
+      },
+      "self_check": [
+        "What is the difference between a list and a dictionary, and when would you use each?",
+        "What happens when an exception is raised inside a function and not caught there?",
+        "Why write tests before refactoring code?",
+        "What is a class for? Give one reason not to use one."
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "math",
+      "part": "I",
+      "title": "Mathematics for Machine Learning",
+      "weeks": "Weeks 4 to 6",
+      "hours": "30 to 36 hours",
+      "why": "You don't need a math degree, but you do need to read a loss function, understand a gradient and reason about probability. This is the language every later module is written in.",
+      "outcomes": [
+        "Work with vectors, matrices, matrix multiplication, eigenvectors and the SVD.",
+        "Compute derivatives and gradients, and apply the chain rule to compositions.",
+        "Use probability distributions, expectation, variance and Bayes' rule."
+      ],
+      "lectures": [
+        {
+          "title": "Essence of Linear Algebra",
+          "provider": "3Blue1Brown · Grant Sanderson",
+          "what": "All chapters, first, for intuition",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "cost": "Free"
+        },
+        {
+          "title": "Essence of Calculus",
+          "provider": "3Blue1Brown · Grant Sanderson",
+          "what": "All chapters",
+          "url": "https://www.3blue1brown.com/topics/calculus",
+          "cost": "Free"
+        },
+        {
+          "title": "18.06SC Linear Algebra (Fall 2011)",
+          "provider": "MIT OpenCourseWare · Gilbert Strang",
+          "what": "Unit I (Ax = b and the four subspaces) and Unit II (least squares, determinants, eigenvalues). Unit III's lecture on the singular value decomposition.",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+          "cost": "Free"
+        },
+        {
+          "title": "Statistics 110: Probability",
+          "provider": "Harvard · Joe Blitzstein",
+          "what": "Lectures 1 to 20: counting, conditional probability, random variables, expectation, the major distributions",
+          "url": "https://stat110.hsites.harvard.edu/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+          "provider": "Cambridge University Press, free PDF from the authors",
+          "what": "Chapters 2 (Linear Algebra), 5 (Vector Calculus) and 6 (Probability and Distributions)",
+          "url": "https://mml-book.github.io/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "In NumPy, implement matrix multiplication with loops and compare it to the built-in. Compute the gradient of a small function by hand, then check it numerically with finite differences.",
+      "project": {
+        "title": "Gradient descent from scratch",
+        "deliverables": [
+          "Implement linear regression with gradient descent using only NumPy.",
+          "Plot the loss curve and compare your solution to the closed-form least-squares answer.",
+          "A one-page write-up deriving the gradient you used."
+        ]
+      },
+      "self_check": [
+        "What does it mean geometrically to multiply a vector by a matrix?",
+        "State the chain rule and use it on f(g(x)) where g(x) = 3x² and f(u) = eᵘ.",
+        "What is an eigenvector, in one sentence?",
+        "Write Bayes' rule and explain each term with a medical test example."
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "machine-learning",
+      "part": "I",
+      "title": "Machine Learning Foundations",
+      "weeks": "Weeks 7 to 9",
+      "hours": "30 to 36 hours",
+      "why": "Agents are built on learned models. Knowing how models are trained, how they overfit and how they are evaluated is what separates someone who uses AI from someone who can debug it.",
+      "outcomes": [
+        "Explain supervised and unsupervised learning, loss functions and regularization.",
+        "Split data properly and evaluate with the right metric for the problem.",
+        "Diagnose bias, variance and data leakage."
+      ],
+      "lectures": [
+        {
+          "title": "CS50's Introduction to Artificial Intelligence with Python",
+          "provider": "Harvard · Brian Yu",
+          "what": "Lectures 0 to 6: Search, Knowledge, Uncertainty, Optimization, Learning, Neural Networks, Language, with all projects",
+          "url": "https://cs50.harvard.edu/ai/",
+          "cost": "Free"
+        },
+        {
+          "title": "CS229 Machine Learning (Autumn 2018)",
+          "provider": "Stanford · Andrew Ng",
+          "what": "Lectures 1 to 13: linear and logistic regression, generalized linear models, generative models, SVMs and kernels, bias and variance, decision trees and ensembles, neural networks, debugging ML models",
+          "url": "https://cs229.stanford.edu/syllabus-autumn2018.html",
+          "cost": "Free"
+        },
+        {
+          "title": "Machine Learning Crash Course",
+          "provider": "Google",
+          "what": "All modules: ML models, data, advanced models, real-world ML",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "An Introduction to Statistical Learning, with Applications in Python",
+          "provider": "James, Witten, Hastie, Tibshirani, Taylor · free PDF from the authors",
+          "what": "Chapters 2 to 6 and 8",
+          "url": "https://www.statlearning.com/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "On a public tabular dataset, train logistic regression, a decision tree and a gradient-boosted model with scikit-learn. Use cross-validation and report precision, recall and F1.",
+      "project": {
+        "title": "An end-to-end model with an honest evaluation",
+        "deliverables": [
+          "Pick a real dataset and a question worth answering.",
+          "Notebook covering cleaning, a baseline, two better models, cross-validation and error analysis.",
+          "A short report on where the model fails and why, with one example of leakage you checked for."
+        ]
+      },
+      "self_check": [
+        "Why is accuracy a bad metric for a dataset where 98% of labels are one class?",
+        "What is overfitting, and name three ways to reduce it.",
+        "What is the difference between a validation set and a test set?",
+        "Explain the bias–variance trade-off with one concrete example."
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "deep-learning",
+      "part": "I",
+      "title": "Deep Learning",
+      "weeks": "Weeks 10 to 12",
+      "hours": "33 to 40 hours",
+      "why": "Language models are neural networks. Here you build them from the ground up, including backpropagation by hand, so that nothing later feels like magic.",
+      "outcomes": [
+        "Implement backpropagation and a neural network without a framework.",
+        "Train networks in PyTorch with proper initialization, normalization and debugging.",
+        "Read a training curve and know what to change."
+      ],
+      "lectures": [
+        {
+          "title": "Neural Networks: Zero to Hero",
+          "provider": "Andrej Karpathy",
+          "what": "Lectures 1 to 6: Building micrograd; Building makemore (bigram model); makemore Part 2: MLP; Part 3: Activations and Gradients, BatchNorm; Part 4: Becoming a Backprop Ninja; Part 5: Building a WaveNet",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "cost": "Free"
+        },
+        {
+          "title": "Practical Deep Learning for Coders, Part 1",
+          "provider": "fast.ai · Jeremy Howard",
+          "what": "Lessons 1 to 8: Getting started, Deployment, Neural net foundations, NLP, From-scratch model, Random forests, Collaborative filtering, Convolutions",
+          "url": "https://course.fast.ai/",
+          "cost": "Free"
+        },
+        {
+          "title": "6.S191 Introduction to Deep Learning",
+          "provider": "MIT · Alexander Amini and Ava Amini",
+          "what": "Lecture 1 (Intro to Deep Learning) and Lecture 2 (Deep Sequence Modeling), with Software Lab 1",
+          "url": "https://introtodeeplearning.com/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Dive into Deep Learning",
+          "provider": "Zhang, Lipton, Li, Smola · free online book",
+          "what": "Chapters on linear neural networks, multilayer perceptrons, builders' guide and optimization",
+          "url": "https://d2l.ai/",
+          "cost": "Free"
+        },
+        {
+          "title": "Deep Learning (Goodfellow, Bengio, Courville)",
+          "provider": "MIT Press · free online edition",
+          "what": "Chapter 6 (Deep Feedforward Networks) and Chapter 8 (Optimization)",
+          "url": "https://www.deeplearningbook.org/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Follow micrograd line by line, then rebuild it from memory without looking. Train the makemore MLP and log the effect of three hyperparameter changes.",
+      "project": {
+        "title": "A neural network library in 300 lines",
+        "deliverables": [
+          "An autograd engine supporting +, ×, tanh, ReLU and backprop.",
+          "Train an MLP on a small classification dataset and match PyTorch's gradients to within 1e-6.",
+          "Plots of loss and gradient statistics, and a paragraph on one training bug you hit and fixed."
+        ]
+      },
+      "self_check": [
+        "What does backpropagation compute, and why is it efficient?",
+        "Why do activations saturate, and what does BatchNorm do about it?",
+        "Your training loss drops but validation loss rises. What is happening and what do you try first?",
+        "What is a learning rate, and what happens when it is too high?"
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "transformers-llms",
+      "part": "II",
+      "title": "Transformers and Large Language Models",
+      "weeks": "Weeks 13 to 15",
+      "hours": "33 to 40 hours",
+      "why": "An agent is a language model in a loop. You should understand the model inside that loop well enough to predict when it will fail: tokenization, attention, context length, pretraining and post-training.",
+      "outcomes": [
+        "Explain self-attention, positional information and the transformer block.",
+        "Build and train a small GPT and a byte-pair-encoding tokenizer from scratch.",
+        "Describe pretraining, supervised fine-tuning and RLHF, and what each changes."
+      ],
+      "lectures": [
+        {
+          "title": "Neural Networks: Zero to Hero",
+          "provider": "Andrej Karpathy",
+          "what": "Lecture 7: Let's build GPT: from scratch, in code, spelled out. Lecture 8: Let's build the GPT Tokenizer.",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "cost": "Free"
+        },
+        {
+          "title": "Neural Networks series",
+          "provider": "3Blue1Brown · Grant Sanderson",
+          "what": "The chapters on transformers and attention",
+          "url": "https://www.3blue1brown.com/topics/neural-networks",
+          "cost": "Free"
+        },
+        {
+          "title": "CS224N Natural Language Processing with Deep Learning (2024 lecture videos)",
+          "provider": "Stanford",
+          "what": "The lectures on word vectors, language models and RNNs, transformers, pretraining, post-training (RLHF, SFT), and benchmarking and evaluation",
+          "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D",
+          "cost": "Free"
+        },
+        {
+          "title": "LLM Course",
+          "provider": "Hugging Face",
+          "what": "Chapters 1 to 4: transformer models, using Transformers, fine-tuning a pretrained model, sharing models",
+          "url": "https://huggingface.co/learn/llm-course",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Attention Is All You Need (Vaswani et al., 2017)",
+          "provider": "arXiv",
+          "what": "The original transformer paper. Read after the Karpathy GPT lecture.",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "cost": "Free"
+        },
+        {
+          "title": "The Illustrated Transformer",
+          "provider": "Jay Alammar",
+          "what": "Visual walkthrough of the architecture",
+          "url": "https://jalammar.github.io/illustrated-transformer/",
+          "cost": "Free"
+        },
+        {
+          "title": "CS25 Transformers United",
+          "provider": "Stanford",
+          "what": "Optional: pick three talks from the current season on topics you want to go deeper on",
+          "url": "https://web.stanford.edu/class/cs25/",
+          "cost": "Free"
+        },
+        {
+          "title": "CS336 Language Modeling from Scratch",
+          "provider": "Stanford · Tatsunori Hashimoto and Percy Liang",
+          "what": "Optional, advanced: the full course if you want to train models yourself (lectures on tokenization, architectures, GPUs, scaling laws, inference, alignment)",
+          "url": "https://cs336.stanford.edu/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Train Karpathy's GPT on a text corpus you choose (your own notes, a public-domain book). Then train your own BPE tokenizer on the same corpus and compare token counts with a production tokenizer.",
+      "project": {
+        "title": "A small GPT, explained",
+        "deliverables": [
+          "A character- or BPE-level GPT trained on your corpus, with sample outputs at three checkpoints.",
+          "Your own BPE tokenizer with encode and decode, plus tests that round-trip text.",
+          "A blog-style explainer (800 to 1,200 words) of how attention works, using your own code as the example."
+        ]
+      },
+      "self_check": [
+        "What problem does attention solve that an RNN struggles with?",
+        "Why does a model sometimes fail at spelling or counting letters? Answer in terms of tokens.",
+        "What is the difference between a base model and an instruction-tuned model?",
+        "What does the context window limit, and what happens when you exceed it?"
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "prompting-apis",
+      "part": "II",
+      "title": "Working with LLM APIs and Prompt Engineering",
+      "weeks": "Week 16",
+      "hours": "12 to 15 hours",
+      "why": "Before an agent, there is a single call to a model. Getting that call right, and proving it is right, is the most underrated skill in this field.",
+      "outcomes": [
+        "Call model APIs with system prompts, messages, streaming and parameters like temperature.",
+        "Use clear instructions, examples, XML-style structure and step-by-step reasoning in prompts.",
+        "Compare prompts on a fixed test set instead of by feel."
+      ],
+      "lectures": [
+        {
+          "title": "Prompt Engineering Interactive Tutorial",
+          "provider": "Anthropic",
+          "what": "All 9 chapters and the appendix, as runnable notebooks",
+          "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+          "cost": "Free"
+        },
+        {
+          "title": "Building with the Claude API",
+          "provider": "Anthropic Academy",
+          "what": "Full course, with its exercises",
+          "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Prompt engineering overview",
+          "provider": "Anthropic documentation",
+          "what": "The full prompt engineering section",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+          "cost": "Free"
+        },
+        {
+          "title": "Prompt Engineering Guide",
+          "provider": "DAIR.AI",
+          "what": "Techniques section: zero-shot, few-shot, chain-of-thought, self-consistency",
+          "url": "https://www.promptingguide.ai/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Write three versions of a prompt that extracts structured data (name, date, amount) from messy emails. Score all three on 30 hand-labelled examples.",
+      "project": {
+        "title": "A prompt test harness",
+        "deliverables": [
+          "A Python script that runs any prompt against a labelled test set and prints a score per example and overall.",
+          "At least two task types (classification and extraction) with 30+ examples each.",
+          "A short results table showing which prompt changes helped and which didn't."
+        ]
+      },
+      "self_check": [
+        "What belongs in a system prompt versus a user message?",
+        "When do few-shot examples help, and when can they hurt?",
+        "Why should you never judge a prompt change from one example?",
+        "What does temperature change, and when would you set it to 0?"
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "tools-mcp",
+      "part": "III",
+      "title": "Tool Use, Structured Outputs and MCP",
+      "weeks": "Weeks 17 to 18",
+      "hours": "22 to 26 hours",
+      "why": "Tools are what turn a model that talks into an agent that acts. This module builds the agent loop by hand, with no framework, so you know exactly what frameworks do for you later.",
+      "outcomes": [
+        "Define tools with JSON schemas and handle the model's tool calls and results.",
+        "Write the core agent loop: call model, run tools, feed results back, stop.",
+        "Build and connect a Model Context Protocol (MCP) server."
+      ],
+      "lectures": [
+        {
+          "title": "Introduction to Model Context Protocol",
+          "provider": "Anthropic Academy",
+          "what": "Full course",
+          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+          "cost": "Free"
+        },
+        {
+          "title": "MCP Course",
+          "provider": "Hugging Face",
+          "what": "Units 0 to 3: Introduction to MCP, Use Case: End-to-End MCP Application, Advanced MCP Development: Custom Workflow Servers",
+          "url": "https://huggingface.co/learn/mcp-course",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Tool use with Claude",
+          "provider": "Anthropic documentation",
+          "what": "Overview, how to implement tool use, and the examples",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+          "cost": "Free"
+        },
+        {
+          "title": "Function calling",
+          "provider": "OpenAI documentation",
+          "what": "The full guide, including strict mode for structured outputs",
+          "url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "cost": "Free"
+        },
+        {
+          "title": "Writing effective tools for agents",
+          "provider": "Anthropic Engineering",
+          "what": "How to design tools that models actually use well",
+          "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+          "cost": "Free"
+        },
+        {
+          "title": "Model Context Protocol documentation",
+          "provider": "modelcontextprotocol.io",
+          "what": "Getting started, architecture, and the server quickstart",
+          "url": "https://modelcontextprotocol.io/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Without any agent framework, write a 100-line loop that gives a model three tools (calculator, web page fetcher, file reader) and lets it answer questions that need more than one tool call.",
+      "project": {
+        "title": "Your own MCP server and a hand-written agent",
+        "deliverables": [
+          "An MCP server exposing 3+ tools over a data source you care about (your notes, a CSV, a public API).",
+          "A framework-free agent loop that uses it, with a step limit, error handling and a log of every tool call.",
+          "A README with 5 example tasks and the full trace for one of them."
+        ]
+      },
+      "self_check": [
+        "Walk through one full turn of the agent loop, message by message.",
+        "Why do tool descriptions matter as much as the tool code?",
+        "What should happen when a tool throws an error mid-task?",
+        "What problem does MCP solve that plain function calling does not?"
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "rag-memory",
+      "part": "III",
+      "title": "Retrieval, Memory and Context Engineering",
+      "weeks": "Weeks 19 to 20",
+      "hours": "22 to 26 hours",
+      "why": "Agents are only as good as what is in their context window. This module covers how to find the right information, how to measure whether you found it, and how agents remember across steps.",
+      "outcomes": [
+        "Embed, chunk, index and retrieve documents, and combine keyword and vector search.",
+        "Measure retrieval with recall@k and answer quality with a test set.",
+        "Design short-term and long-term memory, and manage a limited context window."
+      ],
+      "lectures": [
+        {
+          "title": "Agents Course, Unit 3: Use Case for Agentic RAG",
+          "provider": "Hugging Face",
+          "what": "Full unit",
+          "url": "https://huggingface.co/learn/agents-course",
+          "cost": "Free"
+        },
+        {
+          "title": "CS294/194-196 Large Language Model Agents (Fall 2024)",
+          "provider": "UC Berkeley",
+          "what": "Lecture 3, second talk: Building a Multimodal Knowledge Assistant (Jerry Liu, LlamaIndex)",
+          "url": "https://rdi.berkeley.edu/llm-agents/f24",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)",
+          "provider": "arXiv",
+          "what": "The paper that named RAG",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "cost": "Free"
+        },
+        {
+          "title": "Introducing Contextual Retrieval",
+          "provider": "Anthropic",
+          "what": "Contextual embeddings, BM25 and reranking, with measured results",
+          "url": "https://www.anthropic.com/news/contextual-retrieval",
+          "cost": "Free"
+        },
+        {
+          "title": "Effective context engineering for AI agents",
+          "provider": "Anthropic Engineering",
+          "what": "How to curate what goes into an agent's context over long tasks",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "cost": "Free"
+        },
+        {
+          "title": "Sentence Transformers documentation",
+          "provider": "sbert.net",
+          "what": "Quickstart and semantic search",
+          "url": "https://www.sbert.net/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Index the lecture notes of one course from this guide. Compare three chunk sizes and two retrieval methods (vector only, vector + BM25) by recall@5 on 25 questions you write.",
+      "project": {
+        "title": "A course Q&A assistant with measured retrieval",
+        "deliverables": [
+          "A RAG system over at least 50 documents with citations to the source chunk.",
+          "An evaluation set of 30+ questions, with retrieval recall@k and answer accuracy reported.",
+          "A memory feature: the assistant remembers the user's level and past questions across sessions."
+        ]
+      },
+      "self_check": [
+        "Why does chunk size change retrieval quality?",
+        "When does keyword search beat vector search?",
+        "How would you tell whether a wrong answer came from retrieval or from generation?",
+        "What is the difference between giving an agent memory and giving it a longer context window?"
+      ]
+    },
+    {
+      "number": 9,
+      "slug": "agent-design",
+      "part": "III",
+      "title": "Agent Architectures and Frameworks",
+      "weeks": "Weeks 21 to 22",
+      "hours": "24 to 28 hours",
+      "why": "Now you have every ingredient. This module is about design: when a fixed workflow beats an agent, how agents plan and reflect, and what frameworks actually buy you.",
+      "outcomes": [
+        "Choose between workflows (chains, routing, parallelization) and autonomous agents.",
+        "Implement ReAct-style reasoning, planning and reflection.",
+        "Build the same agent in a framework and compare it to your hand-written version."
+      ],
+      "lectures": [
+        {
+          "title": "CS294/194-196 Large Language Model Agents (Fall 2024)",
+          "provider": "UC Berkeley · Dawn Song and guest lecturers",
+          "what": "Lecture 1: LLM Reasoning (Denny Zhou). Lecture 2: LLM agents: brief history and overview (Shunyu Yao). Lecture 3, first talk: Agentic AI Frameworks and AutoGen (Chi Wang). Lecture 5: Compound AI Systems and DSPy (Omar Khattab).",
+          "url": "https://rdi.berkeley.edu/llm-agents/f24",
+          "cost": "Free"
+        },
+        {
+          "title": "Agents Course, Units 1 and 2",
+          "provider": "Hugging Face",
+          "what": "Unit 1: Introduction to Agents. Unit 2: frameworks (smolagents, LlamaIndex, LangGraph).",
+          "url": "https://huggingface.co/learn/agents-course",
+          "cost": "Free"
+        },
+        {
+          "title": "Agentic AI",
+          "provider": "DeepLearning.AI · Andrew Ng",
+          "what": "Modules 1 to 5: agentic workflows, reflection, tool use, practical tips, highly autonomous agents. Videos are free to audit; graded labs and certificate need a paid Pro membership.",
+          "url": "https://www.deeplearning.ai/courses/agentic-ai/",
+          "cost": "Free to audit"
+        },
+        {
+          "title": "Introduction to LangGraph",
+          "provider": "LangChain Academy",
+          "what": "Full course",
+          "url": "https://academy.langchain.com/courses/intro-to-langgraph",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Building effective agents",
+          "provider": "Anthropic Engineering",
+          "what": "Workflows versus agents, and the core patterns. Read this first.",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents",
+          "cost": "Free"
+        },
+        {
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)",
+          "provider": "arXiv",
+          "what": "The paper behind most agent loops",
+          "url": "https://arxiv.org/abs/2210.03629",
+          "cost": "Free"
+        },
+        {
+          "title": "LLM Powered Autonomous Agents",
+          "provider": "Lilian Weng",
+          "what": "Planning, memory and tool use, surveyed",
+          "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+          "cost": "Free"
+        },
+        {
+          "title": "Agents",
+          "provider": "Chip Huyen",
+          "what": "Tools, planning and failure modes, from her book AI Engineering",
+          "url": "https://huyenchip.com/2025/01/07/agents",
+          "cost": "Free"
+        },
+        {
+          "title": "A practical guide to building agents",
+          "provider": "OpenAI",
+          "what": "Free PDF guide",
+          "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+          "cost": "Free"
+        },
+        {
+          "title": "LangGraph documentation",
+          "provider": "LangChain",
+          "what": "Framework option 1. Pick one framework and learn it well.",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "cost": "Free"
+        },
+        {
+          "title": "OpenAI Agents SDK documentation",
+          "provider": "OpenAI",
+          "what": "Framework option 2",
+          "url": "https://openai.github.io/openai-agents-python/",
+          "cost": "Free"
+        },
+        {
+          "title": "Agent Development Kit (ADK) documentation",
+          "provider": "Google",
+          "what": "Framework option 3",
+          "url": "https://google.github.io/adk-docs/",
+          "cost": "Free"
+        },
+        {
+          "title": "Claude Agent SDK documentation",
+          "provider": "Anthropic",
+          "what": "Framework option 4",
+          "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Implement the five workflow patterns from 'Building effective agents' (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer) as small, separate scripts on one shared task.",
+      "project": {
+        "title": "A research agent, built twice",
+        "deliverables": [
+          "An agent that takes a question, plans, searches, reads sources, reflects on gaps and writes a cited report.",
+          "Version A: your own loop from Module 7. Version B: the same agent in one framework.",
+          "A comparison of the two: lines of code, reliability on 10 tasks, cost, and what was easier or harder."
+        ]
+      },
+      "self_check": [
+        "When should you not use an agent?",
+        "Explain ReAct in three sentences.",
+        "What does reflection add, and what does it cost?",
+        "Name one thing a framework hid from you that you had to handle yourself in Module 7."
+      ]
+    },
+    {
+      "number": 10,
+      "slug": "multi-agent",
+      "part": "III",
+      "title": "Multi-Agent Systems",
+      "weeks": "Week 23",
+      "hours": "12 to 15 hours",
+      "why": "Some problems are too broad for one context window. Multi-agent systems split the work, but they also multiply cost and failure points. Learn when the trade is worth it.",
+      "outcomes": [
+        "Design orchestrator–worker and hand-off architectures.",
+        "Coordinate agents with shared state and clear task boundaries.",
+        "Measure whether more agents actually helped."
+      ],
+      "lectures": [
+        {
+          "title": "CS294/194-196 Large Language Model Agents (Fall 2024)",
+          "provider": "UC Berkeley",
+          "what": "Lecture 6: Agents for Software Development (Graham Neubig). Lecture 7: AI Agents for Enterprise Workflows (Nicolas Chapados).",
+          "url": "https://rdi.berkeley.edu/llm-agents/f24",
+          "cost": "Free"
+        },
+        {
+          "title": "5-Day AI Agents Intensive (self-paced Learn Guide)",
+          "provider": "Google and Kaggle",
+          "what": "The full guide: whitepapers and code notebooks from the course",
+          "url": "https://www.kaggle.com/learn-guide/5-day-agents",
+          "cost": "Free"
+        },
+        {
+          "title": "Advanced Large Language Model Agents (Spring 2025)",
+          "provider": "UC Berkeley",
+          "what": "Optional: lectures on reasoning, planning and agentic coding at a research level",
+          "url": "https://rdi.berkeley.edu/adv-llm-agents/sp25",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "How we built our multi-agent research system",
+          "provider": "Anthropic Engineering",
+          "what": "A production case study: architecture, prompting, evaluation and what went wrong",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "cost": "Free"
+        },
+        {
+          "title": "Google Agent Development Kit documentation",
+          "provider": "Google",
+          "what": "Multi-agent systems section",
+          "url": "https://google.github.io/adk-docs/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Turn your Module 9 research agent into an orchestrator that spawns 3 parallel sub-agents, each researching one angle, then merges their findings.",
+      "project": {
+        "title": "Single agent versus team",
+        "deliverables": [
+          "An orchestrator–worker system for a task of your choice.",
+          "The same 10 tasks run on your single agent and your multi-agent version.",
+          "A table of quality, latency and token cost, with your recommendation on which to ship."
+        ]
+      },
+      "self_check": [
+        "Why can multi-agent systems use many times more tokens than a single agent?",
+        "What information must an orchestrator give a sub-agent for it to succeed?",
+        "Give one task that suits multiple agents and one that doesn't."
+      ]
+    },
+    {
+      "number": 11,
+      "slug": "evals-safety",
+      "part": "IV",
+      "title": "Evaluation, Observability and Safety",
+      "weeks": "Weeks 24 to 25",
+      "hours": "22 to 26 hours",
+      "why": "A demo works once. A product works every day. Evals tell you whether a change made things better; tracing tells you why something broke; security keeps the agent from being turned against its user.",
+      "outcomes": [
+        "Build an eval suite with code-graded, model-graded and human-graded checks.",
+        "Trace and debug agent runs step by step.",
+        "Defend against prompt injection, data leakage and unsafe tool use."
+      ],
+      "lectures": [
+        {
+          "title": "CS294/194-196 Large Language Model Agents (Fall 2024)",
+          "provider": "UC Berkeley",
+          "what": "Lecture 12: Measuring Agent capabilities and Anthropic's RSP (Ben Mann). Lecture 13: Towards Building Safe and Trustworthy AI Agents (Dawn Song).",
+          "url": "https://rdi.berkeley.edu/llm-agents/f24",
+          "cost": "Free"
+        },
+        {
+          "title": "Agents Course, Bonus Unit 2: Agent Observability and Evaluation",
+          "provider": "Hugging Face",
+          "what": "Full unit",
+          "url": "https://huggingface.co/learn/agents-course",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "Your AI Product Needs Evals",
+          "provider": "Hamel Husain",
+          "what": "The practical case for evals and how to start",
+          "url": "https://hamel.dev/blog/posts/evals/",
+          "cost": "Free"
+        },
+        {
+          "title": "Test and evaluate: success criteria and empirical evaluations",
+          "provider": "Anthropic documentation",
+          "what": "The full test and evaluate section",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "cost": "Free"
+        },
+        {
+          "title": "Inspect",
+          "provider": "UK AI Security Institute",
+          "what": "Open-source evaluation framework: tutorial and agent evals",
+          "url": "https://inspect.aisi.org.uk/",
+          "cost": "Free"
+        },
+        {
+          "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction (Yao et al., 2024)",
+          "provider": "arXiv",
+          "what": "How agent benchmarks are designed",
+          "url": "https://arxiv.org/abs/2406.12045",
+          "cost": "Free"
+        },
+        {
+          "title": "OWASP Top 10 for LLM Applications 2025",
+          "provider": "OWASP GenAI Security Project",
+          "what": "All ten risks, especially prompt injection, excessive agency and sensitive information disclosure",
+          "url": "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/",
+          "cost": "Free"
+        },
+        {
+          "title": "Prompt injection series",
+          "provider": "Simon Willison",
+          "what": "Start with 'Prompt injection explained'",
+          "url": "https://simonwillison.net/series/prompt-injection/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Write 40 test cases for your Module 9 agent covering normal tasks, edge cases and 10 prompt-injection attempts hidden in web pages or documents it reads. Run them in Inspect or your own harness.",
+      "project": {
+        "title": "An eval suite and a red-team report",
+        "deliverables": [
+          "An automated eval suite with at least 40 cases and a single command that prints a scorecard.",
+          "Tracing for every run: each model call, tool call, token count and latency.",
+          "A red-team report: 10 attacks, which succeeded, and the fixes you shipped with before/after scores."
+        ]
+      },
+      "self_check": [
+        "What is the difference between a code-graded and a model-graded eval, and when is each appropriate?",
+        "Explain indirect prompt injection with an example involving a web page.",
+        "What does 'excessive agency' mean in the OWASP list, and how do you limit it?",
+        "Why must eval sets be versioned like code?"
+      ]
+    },
+    {
+      "number": 12,
+      "slug": "deployment",
+      "part": "IV",
+      "title": "Deployment and Production",
+      "weeks": "Week 26",
+      "hours": "12 to 15 hours",
+      "why": "Shipping is a skill of its own: APIs, containers, secrets, costs, latency, monitoring and what to do when the model provider changes something under you.",
+      "outcomes": [
+        "Serve an agent behind an API with authentication and rate limits.",
+        "Containerize and deploy it, with secrets kept out of code.",
+        "Monitor cost, latency and quality in production, and roll back safely."
+      ],
+      "lectures": [
+        {
+          "title": "LLM Bootcamp (Spring 2023)",
+          "provider": "Full Stack Deep Learning",
+          "what": "LLMOps; Augmented Language Models; UX for Language User Interfaces; Launch an LLM App in One Hour; invited talk on Agents (Harrison Chase)",
+          "url": "https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/",
+          "cost": "Free"
+        },
+        {
+          "title": "MLOps Course",
+          "provider": "Made With ML · Goku Mohandas",
+          "what": "Sections on testing, serving, CI/CD and monitoring",
+          "url": "https://madewithml.com/courses/mlops/",
+          "cost": "Free"
+        }
+      ],
+      "readings": [
+        {
+          "title": "FastAPI documentation",
+          "provider": "FastAPI",
+          "what": "Tutorial: first steps through dependencies and security",
+          "url": "https://fastapi.tiangolo.com/",
+          "cost": "Free"
+        },
+        {
+          "title": "Docker: Get started",
+          "provider": "Docker documentation",
+          "what": "The new-user tutorial: build and share a containerized application",
+          "url": "https://docs.docker.com/get-started/",
+          "cost": "Free"
+        },
+        {
+          "title": "Claude Cookbooks",
+          "provider": "Anthropic",
+          "what": "Recipes for tool use, RAG, evaluations and agents",
+          "url": "https://github.com/anthropics/claude-cookbooks",
+          "cost": "Free"
+        },
+        {
+          "title": "OpenAI Cookbook",
+          "provider": "OpenAI",
+          "what": "Agent and evaluation examples",
+          "url": "https://cookbook.openai.com/",
+          "cost": "Free"
+        }
+      ],
+      "lab": "Wrap your agent in a FastAPI service, add an API key check and a per-user daily token budget, and put it in a Docker container.",
+      "project": {
+        "title": "A deployed agent service",
+        "deliverables": [
+          "Your agent running at a public URL on any free or low-cost host.",
+          "Logging of every request with cost and latency, and a simple dashboard or daily summary.",
+          "A runbook: how to deploy, how to roll back, and what alerts you set."
+        ]
+      },
+      "self_check": [
+        "Where should API keys live, and where should they never appear?",
+        "How do you cap what a single user can spend?",
+        "What would you monitor to notice that answer quality dropped after a model update?"
+      ]
+    }
+  ],
+  "capstone": {
+    "weeks": "Weeks 27 to 30",
+    "hours": "45 to 55 hours",
+    "intro": "The capstone is the equivalent of a final-year project. You design, build, evaluate and ship one agent that solves a real problem for a real user, even if that user is you. Scope it so a working version exists by the end of week 28, and spend the last two weeks on evaluation and polish.",
+    "options": [
+      [
+        "Personal research assistant",
+        "Reads papers or articles on a topic you follow, keeps a memory of what you already know, and writes a weekly cited briefing."
+      ],
+      [
+        "Coding agent for one repository",
+        "Takes a GitHub issue, reads the code, proposes a fix with tests, and opens a draft pull request for a human to review."
+      ],
+      [
+        "Data analysis agent",
+        "Takes a CSV and a question, writes and runs pandas code in a sandbox, and returns charts plus a plain-language summary."
+      ],
+      [
+        "Study tutor",
+        "Teaches one subject from this course using RAG over the official lecture notes, quizzes the learner and tracks progress."
+      ],
+      [
+        "Customer support agent",
+        "Answers questions from a public product's documentation, uses tools to look up order-like data in a mock database, and hands off to a human when unsure."
+      ]
+    ],
+    "deliverables": [
+      "A design document (2 to 3 pages): the user, the problem, why an agent and not a workflow, architecture diagram, tools, and risks.",
+      "Working code in your course repository with a README that lets a stranger run it in under 10 minutes.",
+      "An evaluation report: at least 50 test cases, scores, failure analysis and the 3 most important fixes you made.",
+      "A security section: the prompt-injection and misuse cases you tested, and the safeguards in place.",
+      "A deployed version (or a recorded demo if deployment is not possible) and a 5-minute demo video.",
+      "A one-page retrospective: what you'd do differently, and what you'd build next."
+    ],
+    "rubric": [
+      [
+        "Problem and design",
+        "15%",
+        "A real user, a clear problem, and a justified architecture."
+      ],
+      [
+        "Engineering quality",
+        "20%",
+        "Clean, tested, reproducible code; sensible error handling; no secrets in the repo."
+      ],
+      [
+        "Agent capability",
+        "20%",
+        "The agent completes realistic tasks end to end with appropriate tools and memory."
+      ],
+      [
+        "Evaluation",
+        "25%",
+        "A meaningful test set, honest scores, and evidence that evals drove improvements."
+      ],
+      [
+        "Safety and robustness",
+        "10%",
+        "Tested against injection and misuse; limits on cost and actions."
+      ],
+      [
+        "Communication",
+        "10%",
+        "Design doc, README and demo a non-expert can follow."
+      ]
+    ]
+  },
+  "fast_track": [
+    {
+      "when": "Week 1",
+      "what": "Module 5 condensed: Karpathy's GPT and tokenizer lectures, The Illustrated Transformer"
+    },
+    {
+      "when": "Week 2",
+      "what": "Module 6: prompting and the prompt test harness"
+    },
+    {
+      "when": "Weeks 3 to 4",
+      "what": "Module 7: tools, the hand-written agent loop, MCP"
+    },
+    {
+      "when": "Weeks 5 to 6",
+      "what": "Module 8: RAG and memory"
+    },
+    {
+      "when": "Weeks 7 to 8",
+      "what": "Module 9: agent design and frameworks"
+    },
+    {
+      "when": "Week 9",
+      "what": "Module 10: multi-agent systems"
+    },
+    {
+      "when": "Weeks 10 to 11",
+      "what": "Module 11: evals, observability and safety"
+    },
+    {
+      "when": "Week 12",
+      "what": "Module 12: deployment"
+    },
+    {
+      "when": "Weeks 13 to 14",
+      "what": "Capstone, reduced scope (30 test cases instead of 50)"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent",
+      "meaning": "A system where a language model decides which steps to take and which tools to use, in a loop, until a task is done."
+    },
+    {
+      "term": "Workflow",
+      "meaning": "A system where the steps are fixed in code and the model fills in each step. More predictable than an agent."
+    },
+    {
+      "term": "Tool / function calling",
+      "meaning": "Letting a model request that your code run a function with arguments it chooses, then reading the result."
+    },
+    {
+      "term": "MCP",
+      "meaning": "Model Context Protocol: an open standard for connecting models to tools and data through servers."
+    },
+    {
+      "term": "RAG",
+      "meaning": "Retrieval-augmented generation: fetching relevant documents and putting them in the prompt before the model answers."
+    },
+    {
+      "term": "Embedding",
+      "meaning": "A vector that represents the meaning of text, so similar texts end up close together."
+    },
+    {
+      "term": "Context window",
+      "meaning": "The maximum amount of text, in tokens, a model can consider at once."
+    },
+    {
+      "term": "Context engineering",
+      "meaning": "Deciding what information goes into the context window at each step of an agent's work."
+    },
+    {
+      "term": "Eval",
+      "meaning": "A repeatable test that measures how well a model, prompt or agent performs on a defined set of cases."
+    },
+    {
+      "term": "Prompt injection",
+      "meaning": "An attack where text the model reads (a web page, an email, a file) contains instructions that try to hijack it."
+    },
+    {
+      "term": "RLHF",
+      "meaning": "Reinforcement learning from human feedback: a post-training method that tunes a model toward responses people prefer."
+    },
+    {
+      "term": "Token",
+      "meaning": "The unit a model reads and writes; usually a word piece, not a whole word."
+    }
+  ]
+}

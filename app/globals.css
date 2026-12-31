@@ -43,3 +43,13 @@ body {
 }
 
 button, a { touch-action: manipulation; }
+
+@theme {
+  --color-forest: #0b6b4a;
+  --color-forest-dark: #07513a;
+  --color-paper: #fbfaf6;
+}
+
+.agents-root {
+  font-family: var(--font-agents), Georgia, "Times New Roman", serif;
+}
