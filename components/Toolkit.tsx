@@ -247,7 +247,6 @@ function Stats() {
 }
 
 const POST_URL_RE = /^https?:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+/i;
-const FOLLOW_WAIT = 10; // seconds before the "I've followed" button can be pressed
 
 function StepRow({ n, done, active, title, children }: { n: number; done: boolean; active: boolean; title: string; children: ReactNode }) {
   return (
@@ -265,15 +264,7 @@ function GatePage({ onUnlock }: { onUnlock: () => void }) {
   const [link, setLink] = useState("");
   const [linkOk, setLinkOk] = useState(false);
   const [linkError, setLinkError] = useState("");
-  const [followedAt, setFollowedAt] = useState<number | null>(null);
-  const [left, setLeft] = useState(FOLLOW_WAIT);
-  const [tried, setTried] = useState(false);
-
-  useEffect(() => {
-    if (followedAt === null) return;
-    const id = setInterval(() => setLeft(Math.max(0, FOLLOW_WAIT - Math.floor((Date.now() - followedAt) / 1000))), 500);
-    return () => clearInterval(id);
-  }, [followedAt]);
+  const [followed, setFollowed] = useState(false);
 
   const submitLink = () => {
     if (POST_URL_RE.test(link.trim())) {
@@ -285,7 +276,6 @@ function GatePage({ onUnlock }: { onUnlock: () => void }) {
   };
 
   const btn = "rounded-full px-6 py-3 text-center text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
-  const canUnlock = followedAt !== null && left === 0;
 
   return (
     <main className="relative grid min-h-[100dvh] place-items-center overflow-hidden bg-ink px-5 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))] text-white">
@@ -313,27 +303,26 @@ function GatePage({ onUnlock }: { onUnlock: () => void }) {
             </form>
           </StepRow>
 
-          <StepRow n={2} done={followedAt !== null} active={linkOk && followedAt === null} title={`Follow @${profile.handle} on X`}>
+          <StepRow n={2} done={followed} active={linkOk && !followed} title={`Follow @${profile.handle} on X`}>
             <button
               type="button"
               disabled={!linkOk}
-              onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowedAt(Date.now()); setLeft(FOLLOW_WAIT); }}
+              onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowed(true); }}
               className={`${btn} w-full bg-coral text-white enabled:hover:brightness-110 sm:w-auto`}
             >
-              {followedAt !== null ? "Open the follow page again" : "Open X and follow"}
+              {followed ? "Open the follow page again" : "Open X and follow"}
             </button>
           </StepRow>
 
-          <StepRow n={3} done={false} active={followedAt !== null} title="Unlock the course">
+          <StepRow n={3} done={false} active={followed} title="Unlock the course">
             <button
               type="button"
-              disabled={followedAt === null}
-              onClick={() => (canUnlock ? onUnlock() : setTried(true))}
+              disabled={!followed}
+              onClick={onUnlock}
               className={`${btn} w-full border border-white/30 enabled:hover:bg-white enabled:hover:text-ink sm:w-auto`}
             >
-              {followedAt !== null && left > 0 ? `I've followed (${left}s)` : "I've followed. Unlock now"}
+              I've followed. Unlock now
             </button>
-            {tried && !canUnlock && <p className="mt-3 text-sm text-coral">Please follow @{profile.handle} on X first, then come back and press unlock.</p>}
           </StepRow>
         </ol>
 

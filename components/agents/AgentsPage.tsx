@@ -11,7 +11,6 @@ type Module = (typeof course.modules)[number];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const STORAGE_KEY = "agents-course-unlocked";
-const FOLLOW_WAIT = 10;
 const profileUrl = `https://x.com/${profile.handle}`;
 const followUrl = `https://x.com/intent/follow?screen_name=${profile.handle}`;
 const postLink = agents.postUrl || profileUrl;
@@ -82,14 +81,6 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const [followedAt, setFollowedAt] = useState<number | null>(null);
-  const [left, setLeft] = useState(FOLLOW_WAIT);
-  const [tried, setTried] = useState(false);
-
-  useEffect(() => {
-    if (followedAt === null) return;
-    const id = setInterval(() => setLeft(Math.max(0, FOLLOW_WAIT - Math.floor((Date.now() - followedAt) / 1000))), 500);
-    return () => clearInterval(id);
-  }, [followedAt]);
 
   const submit = () => {
     const m = link.trim().match(STATUS_RE);
@@ -101,7 +92,6 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
   };
 
   const big = "block w-full bg-black px-4 py-4 text-center text-xl text-white transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40";
-  const canUnlock = followedAt !== null && left === 0;
 
   return (
     <div className="border-2 border-black bg-white p-5 text-black sm:p-8">
@@ -141,7 +131,7 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
           <p className="mt-3 text-xl leading-snug">Tap the button, follow on X, then come back here to open the course.</p>
           <button
             type="button"
-            onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowedAt(Date.now()); setLeft(FOLLOW_WAIT); }}
+            onClick={() => { window.open(followUrl, "_blank", "noopener,noreferrer"); setFollowedAt(Date.now()); }}
             className={`${big} mt-6`}
           >
             {followedAt === null ? "Follow on X" : "Open X again"}
@@ -149,13 +139,12 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
           {followedAt !== null && (
             <button
               type="button"
-              onClick={() => (canUnlock ? onUnlock() : setTried(true))}
+              onClick={onUnlock}
               className="mt-3 block w-full border-2 border-black bg-white px-4 py-4 text-center text-xl transition active:scale-[0.99] enabled:hover:bg-forest enabled:hover:text-white"
             >
-              {left > 0 ? `I've followed (${left}s)` : "I've followed. Open the course"}
+              I've followed. Open the course
             </button>
           )}
-          {tried && !canUnlock && <p role="alert" className="mt-3 text-base font-semibold text-red-700">Please follow @{profile.handle} on X first, then come back.</p>}
           <button type="button" onClick={() => setStep(1)} className="mt-5 min-h-11 text-base text-black/60 underline underline-offset-4">← Back</button>
         </div>
       )}
